@@ -91,7 +91,7 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(host.textContent).toContain(AGORA_FAQS[0]!.question);
 
     // Trust pillars
-    expect(host.textContent).toContain("Stripe Escrow Protection");
+    expect(host.textContent).toContain("Protected with Stripe & 48h Spotless Guarantee");
     expect(host.textContent).toContain("48h Spotless Guarantee & Photo Proof");
     expect(host.textContent).toContain("£0 Per-Lead Fees · Flat 10% Commission");
     expect(host.textContent).toContain("Encrypted Time-Windowed Lockbox Access");
@@ -184,7 +184,9 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(homeOrg?.sameAs).toContain(SITE.companiesHouseUrl);
     expect(homeOrg?.subOrganization).toMatchObject({
       "@id": SCHEMA_IDS.agoraOrg,
-      url: "https://agora.cleaning",
+      name: "Agora Cleaning",
+      url: "https://agora.cleaning/",
+      parentOrganization: { "@id": SCHEMA_IDS.organization },
     });
     expect(JSON.stringify(homeOrg?.subjectOf)).toContain(`${SITE.baseUrl}/llms.txt`);
     expect(JSON.stringify(homeOrg?.subjectOf)).toContain(`${SITE.baseUrl}/llms-full.txt`);
@@ -193,10 +195,31 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(homeFaq?.mainEntity).toHaveLength(HOME_FAQS.length);
 
     const agora = buildAgoraGraph(AGORA_FAQS);
-    expect(agora["@graph"]).toHaveLength(3);
+    expect(agora["@graph"]).toHaveLength(6);
+    const agoraParentOrg = agora["@graph"]?.find((n) => n["@id"] === SCHEMA_IDS.organization);
+    expect(agoraParentOrg?.subOrganization).toEqual({ "@id": SCHEMA_IDS.agoraOrg });
+    const agoraOrg = agora["@graph"]?.find((n) => n["@id"] === SCHEMA_IDS.agoraOrg);
+    expect(agoraOrg).toMatchObject({
+      "@type": "Organization",
+      "@id": "https://agora.cleaning/#organization",
+      name: "Agora Cleaning",
+      url: "https://agora.cleaning/",
+      parentOrganization: { "@id": SCHEMA_IDS.organization },
+    });
+    const agoraWebsite = agora["@graph"]?.find((n) => n["@id"] === SCHEMA_IDS.agoraWebsite);
+    expect(agoraWebsite).toMatchObject({
+      "@type": "WebSite",
+      "@id": "https://agora.cleaning/#website",
+      name: "Agora",
+      url: "https://agora.cleaning/",
+      publisher: { "@id": SCHEMA_IDS.agoraOrg },
+    });
     const agoraApp = agora["@graph"]?.find((n) => n["@id"] === SCHEMA_IDS.agora);
+    expect(agoraApp?.name).toBe("Agora Cleaning Platform");
+    expect(agoraApp?.url).toBe("https://agora.cleaning/");
     expect(agoraApp?.creator).toEqual({ "@id": SCHEMA_IDS.organization });
     expect(agoraApp?.provider).toEqual({ "@id": SCHEMA_IDS.agoraOrg });
+    expect(agoraApp?.isPartOf).toEqual({ "@id": SCHEMA_IDS.agoraWebsite });
     const agoraFaq = agora["@graph"]?.find((n) => n["@type"] === "FAQPage");
     expect(agoraFaq?.mainEntity).toHaveLength(AGORA_FAQS.length);
 
@@ -213,5 +236,90 @@ describe("Ethereal Technologies pages & routing", () => {
     const contact = buildContactGraph();
     expect(contact["@graph"]).toHaveLength(2);
     expect(JSON.stringify(contact)).toContain(SITE.email);
+  });
+
+  it("enforces canonical trailing-slash Agora URLs, natural anchor text, and tap targets across routes", () => {
+    const expectedAgoraLinks: ReadonlyArray<readonly [string, string]> = [
+      ["https://agora.cleaning/", "Agora Cleaning"],
+      ["https://search.agora.cleaning/", "Find Independent Local Cleaners"],
+      ["https://agora.cleaning/how-it-works/", "How Agora Works"],
+      [
+        "https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/",
+        "UK Cleaner Cost Guide",
+      ],
+      ["https://agora.cleaning/become-a-cleaner/", "Become an Independent Cleaner"],
+      ["https://agora.cleaning/ask-ai/", "Book via ChatGPT, Claude & Gemini (Ask AI & MCP)"],
+    ];
+
+    const agoraHost = mountRoute("/agora");
+    for (const [href, anchorText] of expectedAgoraLinks) {
+      const matching = Array.from(agoraHost.querySelectorAll("a")).filter(
+        (a) => a.getAttribute("href") === href
+      );
+      expect(matching.length).toBeGreaterThanOrEqual(1);
+      expect(matching.some((a) => a.textContent?.trim() === anchorText)).toBe(true);
+    }
+    dispose?.();
+    dispose = undefined;
+    document.body.innerHTML = "";
+
+    const trailingSlashAgoraPattern =
+      /^https:\/\/(?:[a-z0-9-]+\.)?agora\.cleaning(?:\/[^?#]*\/|\/)(?:[?#].*)?$/;
+    const disallowedAnchorTexts = new Set([
+      "agora.cleaning",
+      "visit agora.cleaning",
+      "visit homepage",
+      "website",
+      "docs",
+      "docs ↗",
+    ]);
+
+    for (const routePath of ["/", "/agora", "/work", "/about", "/contact"]) {
+      const routeHost = document.createElement("div");
+      document.body.appendChild(routeHost);
+      const Router = createAppRouter(memoryHistory(routePath));
+      const unmountRoute = render(
+        () => <Router>{(props) => <SiteLayout>{props.children}</SiteLayout>}</Router>,
+        routeHost
+      );
+      flush();
+
+      const agoraAnchors = Array.from(routeHost.querySelectorAll('a[href*="agora.cleaning"]'));
+      expect(agoraAnchors.length).toBeGreaterThanOrEqual(1);
+
+      for (const anchor of agoraAnchors) {
+        const href = anchor.getAttribute("href") ?? "";
+        const rel = anchor.getAttribute("rel") ?? "";
+        const text = anchor.textContent?.trim() ?? "";
+
+        expect(href).toMatch(trailingSlashAgoraPattern);
+        expect(href).not.toContain("www.agora.cleaning");
+        expect(href).not.toContain("/signup/");
+        expect(rel).toContain("noopener");
+        expect(rel).toContain("noreferrer");
+        expect(rel).not.toMatch(/\b(nofollow|ugc|sponsored)\b/i);
+        expect(disallowedAnchorTexts.has(text.toLowerCase())).toBe(false);
+        expect(anchor.className).toContain("min-h-11");
+      }
+
+      unmountRoute();
+      document.body.innerHTML = "";
+    }
+  });
+
+  it("contains zero stale legal or unlaunched Agora copy in DOM, data, FAQs, or JSON-LD", () => {
+    const agoraHost = mountRoute("/agora");
+    const corpus = [
+      agoraHost.textContent ?? "",
+      JSON.stringify(AGORA),
+      JSON.stringify(AGORA_FAQS),
+      JSON.stringify(buildAgoraGraph(AGORA_FAQS)),
+    ].join("\n");
+
+    expect(corpus).not.toMatch(/\bescrow\b/i);
+    expect(corpus).not.toMatch(/\bour cleaners\b/i);
+    expect(corpus).not.toMatch(/\bagenc(y|ies)\b/i);
+    expect(corpus).not.toMatch(/£500|100% of the booking fee/i);
+    expect(corpus).not.toMatch(/commercial cleaning|multi-cleaner|certified cleaning report/i);
   });
 });

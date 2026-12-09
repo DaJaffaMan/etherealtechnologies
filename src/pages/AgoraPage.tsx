@@ -1,4 +1,4 @@
-import { For, type Component } from "solid-js";
+import { For, Show, type Component } from "solid-js";
 import { AGORA } from "../data/agora";
 import { AGORA_FAQS } from "../data/faqs";
 import { buildAgoraGraph, SITE } from "../data/site";
@@ -13,7 +13,7 @@ export const AgoraPage: Component = () => {
     <div class="page-enter">
       <SeoHead
         title={`Agora Platform — Flagship Product | ${SITE.name}`}
-        description="Explore Agora, a two-sided professional cleaning services marketplace built and operated in-house by Ethereal Technologies using Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect."
+        description="Explore Agora, a two-sided UK home cleaning marketplace connecting households with independent local cleaners — built and operated in-house by Ethereal Technologies using Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect."
         path="/agora"
         jsonLd={buildAgoraGraph(AGORA_FAQS)}
       />
@@ -53,19 +53,28 @@ export const AgoraPage: Component = () => {
               href={AGORA.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
             >
-              <span>Visit agora.cleaning</span>
-              <ExternalLinkIcon class="w-4 h-4" />
+              <span>Agora Cleaning</span>
+              <ExternalLinkIcon class="w-4 h-4 shrink-0" />
+            </a>
+            <a
+              href={AGORA.searchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+            >
+              <span>Find Independent Local Cleaners</span>
+              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
             </a>
             <a
               href={AGORA.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
             >
               <span>Google Play Store</span>
-              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)]" />
+              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
             </a>
           </div>
         </div>
@@ -150,19 +159,36 @@ export const AgoraPage: Component = () => {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <For each={AGORA.trustPillars}>
               {(pillar) => (
-                <article class="studio-card rounded-2xl p-5 sm:p-6">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-[var(--accent-text)]">{pillar.tag}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent-text)]">
-                      {pillar.metric}
-                    </span>
+                <article class="studio-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-mono text-[var(--accent-text)]">{pillar.tag}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                        {pillar.metric}
+                      </span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold mt-2 text-[var(--text-primary)]">
+                      {pillar.title}
+                    </h3>
+                    <p class="text-xs sm:text-sm mt-2 leading-relaxed text-[var(--text-secondary)] m-0">
+                      {pillar.description}
+                    </p>
                   </div>
-                  <h3 class="text-base sm:text-lg font-bold mt-2 text-[var(--text-primary)]">
-                    {pillar.title}
-                  </h3>
-                  <p class="text-xs sm:text-sm mt-2 leading-relaxed text-[var(--text-secondary)] m-0">
-                    {pillar.description}
-                  </p>
+                  <Show when={pillar.link}>
+                    {(link) => (
+                      <div class="mt-4 pt-3 border-t border-[var(--border-hairline)]">
+                        <a
+                          href={link().href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 min-h-11 py-2 text-sm font-semibold text-[var(--accent-text)] hover:underline no-underline"
+                        >
+                          <span>{link().label}</span>
+                          <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </div>
+                    )}
+                  </Show>
                 </article>
               )}
             </For>
@@ -173,13 +199,24 @@ export const AgoraPage: Component = () => {
       {/* Interactive Technical Architecture Blueprint & Summary Layers */}
       <section class="py-10 px-5">
         <div class="max-w-5xl mx-auto space-y-6">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
-              System Architecture
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 text-[var(--text-primary)]">
-              End-to-end production stack
-            </h2>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
+                System Architecture
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 text-[var(--text-primary)]">
+                End-to-end production stack
+              </h2>
+            </div>
+            <a
+              href={AGORA.askAiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+            >
+              <span>Book via ChatGPT, Claude &amp; Gemini (Ask AI &amp; MCP)</span>
+              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
+            </a>
           </div>
 
           <AgoraArchitectureBlueprint />
@@ -249,14 +286,14 @@ export const AgoraPage: Component = () => {
           <div class="pt-2 flex flex-wrap gap-3">
             <a
               href="/contact"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
             >
               <span>Engage Us on Your Platform</span>
               <ArrowRightIcon class="w-4 h-4" />
             </a>
             <a
               href="/work"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
+              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
             >
               <span>Explore Client Case Studies</span>
             </a>

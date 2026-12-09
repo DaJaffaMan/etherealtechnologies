@@ -166,7 +166,7 @@ export const TRACK_RECORD: readonly TrackRecordEntry[] = [
     role: "Founder & Engineering Architect",
     duration: "Sep 2024 – Present",
     summary:
-      "Conceived, architected, and shipped a live two-sided cleaning marketplace (Flutter, NestJS, GraphQL, Neo4j, Stripe Connect, GCP/Terraform) with cleaners onboarded.",
+      "Conceived, architected, and shipped a live two-sided cleaning marketplace (Flutter, NestJS, GraphQL, Neo4j, Stripe Connect, GCP/Terraform) with independent local cleaners onboarded.",
     skills: ["Flutter", "NestJS", "GraphQL", "Neo4j", "Stripe Connect", "GCP", "Terraform"],
   },
   {

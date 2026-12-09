@@ -20,8 +20,8 @@
   --text-primary: light-dark(#0f172a, #f8fafc);
   --text-secondary: light-dark(#475569, #94a3b8);
 
-  --accent: light-dark(#059669, #10b981);
-  --accent-hover: light-dark(#047857, #34d399);
+  --accent: light-dark(#047857, #10b981);
+  --accent-hover: light-dark(#065f46, #34d399);
   --accent-soft: light-dark(rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.14));
   --accent-text: light-dark(#047857, #34d399);
   --accent-contrast: light-dark(#ffffff, #04130d);

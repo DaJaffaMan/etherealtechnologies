@@ -246,7 +246,7 @@ export const HomePage: Component = () => {
                 <div class="mt-6 flex flex-wrap gap-3">
                   <a
                     href="/agora"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+                    class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
                   >
                     <span>Explore Agora Architecture &amp; Screens</span>
                     <ArrowRightIcon class="w-4 h-4" />
@@ -255,10 +255,10 @@ export const HomePage: Component = () => {
                     href={AGORA.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
+                    class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
                   >
-                    <span>Visit agora.cleaning</span>
-                    <ExternalLinkIcon class="w-3.5 h-3.5" />
+                    <span>Agora Cleaning</span>
+                    <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
               </div>

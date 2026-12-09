@@ -1,6 +1,6 @@
 # Ethereal Technologies
 
-> Principal-led UK B2B software consultancy and product studio founded by Jack Jefferies in Bristol, UK — specialising in cloud architecture, legacy system modernisation, and full-stack delivery, and the creators of Agora (https://agora.cleaning).
+> Principal-led UK B2B software consultancy and product studio founded by Jack Jefferies in Bristol, UK — specialising in cloud architecture, legacy system modernisation, and full-stack delivery, and the creators of [Agora Cleaning](https://agora.cleaning/).
 
 - **Legal Entity**: Ethereal Technologies Ltd (Registered in England & Wales, Company No. 11274880, VAT Reg No. GB291330321)
 - **Location & Coverage**: Bristol, UK — serving B2B clients remotely across the UK & internationally (English, Japanese JLPT N3/N4)
@@ -26,9 +26,10 @@
 
 ## Flagship Product: Agora
 
-- **Website**: https://agora.cleaning (Live on Web & Google Play: `cleaning.agora`)
-- **What it is**: Two-sided UK cleaning services marketplace built and operated end-to-end by Ethereal Technologies Ltd.
-- **Key Mechanics**: Stripe Connect T-72h pre-auth escrow protection, 48h Spotless Guarantee with timestamped room-by-room photo proof, £0 per-lead fees & flat 10% Agora commission (~88% net cleaner take-home + 100% tips), and end-to-end encrypted time-windowed lockbox PINs.
+- **Platform**: [Agora Cleaning](https://agora.cleaning/) (Live on Web & Google Play: `cleaning.agora`)
+- **What it is**: Two-sided UK home cleaning marketplace connecting households with independent local cleaners, built and operated end-to-end by Ethereal Technologies Ltd.
+- **Key Public Pages**: [Find Independent Local Cleaners](https://search.agora.cleaning/) · [How Agora Works](https://agora.cleaning/how-it-works/) · [UK Cleaner Cost Guide](https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/) · [Become an Independent Cleaner](https://agora.cleaning/become-a-cleaner/) · [Book via ChatGPT, Claude & Gemini (Ask AI & MCP)](https://agora.cleaning/ask-ai/)
+- **Key Mechanics**: Protected with Stripe & 48h Spotless Guarantee (payments pre-authorised and held by Stripe Payments (UK) Ltd, FCA FRN: 900461), 48h Spotless Guarantee covering up to 100% of what the customer paid for the clean (£0 customer booking fees) with timestamped room-by-room photo proof, £0 per-lead fees & flat 10% Agora commission for independent, self-employed cleaners (~88% net take-home + 100% tips), and end-to-end encrypted time-windowed lockbox PINs.
 - **Stack**: Flutter client, Firebase Auth (RBAC JWT claims), Fastify-backed NestJS Apollo GraphQL API, Neo4j graph matching database, Stripe Connect, and Google Cloud (Cloud Run, GCS) via Terraform.
 - **Agora Machine-Readable Specs**: [Agora LLMs Overview](https://agora.cleaning/llms.txt) · [Agora Full Knowledge Base](https://agora.cleaning/llms-full.txt) · [Agora MCP Server Metadata](https://api.agora.cleaning/.well-known/mcp.json)
 
@@ -46,5 +47,5 @@
 - **Telephone**: +44 7506 479 737
 - **GitHub**: https://github.com/DaJaffaMan
 - **LinkedIn**: https://www.linkedin.com/in/jack-jefferies
-- **Product**: https://agora.cleaning
+- **Product**: [Agora Cleaning](https://agora.cleaning/)
 - **Companies House**: https://find-and-update.company-information.service.gov.uk/company/11274880

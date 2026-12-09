@@ -22,7 +22,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   {
     question: "What is the relationship between Ethereal Technologies and Agora?",
     answer:
-      "Agora (agora.cleaning) is Ethereal Technologies' flagship production product — a two-sided UK cleaning services marketplace live on web and Google Play. Designing, shipping, and operating Agora in-house proves our full-stack, fintech, and GCP Terraform engineering in a live commercial environment.",
+      "Agora is Ethereal Technologies' flagship production product — a two-sided UK home cleaning marketplace connecting households with independent local cleaners on web and Google Play. Designing, shipping, and operating Agora in-house proves our full-stack, fintech, and GCP Terraform engineering in a live production environment.",
   },
   {
     question: "Can you rescue an external agency MVP or bridge technical leadership in-house?",
@@ -35,17 +35,17 @@ export const AGORA_FAQS: readonly FaqItem[] = [
   {
     question: "What is Agora and who built it?",
     answer:
-      "Agora is a two-sided UK cleaning services marketplace platform connecting homeowners, tenants, and hosts with independent local cleaning professionals via web (agora.cleaning) and Google Play. It is designed, built, and operated in-house by Ethereal Technologies Ltd (Company No. 11274880).",
+      "Agora is a two-sided UK home cleaning marketplace connecting homeowners, tenants, and hosts with independent local cleaners via web and Google Play. It is designed, built, and operated in-house by Ethereal Technologies Ltd (Company No. 11274880).",
   },
   {
-    question: "How do Stripe Escrow Protection and the 48h Spotless Guarantee work?",
+    question: "How do Stripe payment protection and the 48h Spotless Guarantee work?",
     answer:
-      "Customer payments are pre-authorised via Stripe Connect and held safely in escrow until after the clean is completed with timestamped before/after photo checklists. Domestic cleans carry a 48-hour Spotless Guarantee (72 hours for end-of-tenancy bookings).",
+      "Every booking is Protected with Stripe & 48h Spotless Guarantee: customer payments are pre-authorised and held by Stripe Payments (UK) Ltd (FCA FRN: 900461) until after the clean is completed with timestamped before/after photo checklists, with £0 customer booking fees. The 48-hour Spotless Guarantee (72 hours for end-of-tenancy bookings) covers up to 100% of what the customer paid for the clean.",
   },
   {
-    question: "How do Agora's cleaner fees compare with traditional UK agencies or lead directories?",
+    question: "How do Agora's fees for independent cleaners compare with UK lead directories and intermediaries?",
     answer:
-      "Cleaners pay £0 per-lead bidding fees and £0 directory subscriptions. Standard bookings carry a transparent flat 10% Agora commission (plus 1.5% + 20p Stripe card processing, with 0% Agora commission promo periods), letting pros keep ~88% net take-home and 100% of tips versus typical 30–45% traditional agency margins.",
+      "Independent, self-employed cleaners pay £0 per-lead bidding fees and £0 directory subscriptions, and customers pay £0 booking fees. Standard bookings carry a transparent flat 10% Agora commission (plus 1.5% + 20p Stripe card processing, with 0% Agora commission promo periods), letting independent local cleaners keep ~88% net take-home and 100% of tips instead of losing 30–45% to traditional intermediary mark-ups.",
   },
   {
     question: "How does Agora protect homeowner property access and lockbox codes?",
@@ -55,6 +55,6 @@ export const AGORA_FAQS: readonly FaqItem[] = [
   {
     question: "What technology architecture powers Agora in production?",
     answer:
-      "Agora runs on a cross-platform Flutter client (Android & web), Firebase Authentication with role-isolated JWT claims, a Fastify-backed NestJS Apollo GraphQL API, a Neo4j graph matching database, Stripe Connect multi-party escrow and UK bank payouts, and repeatable Google Cloud infrastructure managed with Terraform.",
+      "Agora runs on a cross-platform Flutter client (Android & web), Firebase Authentication with role-isolated JWT claims, a Fastify-backed NestJS Apollo GraphQL API, a Neo4j graph matching database, Stripe Connect multi-party payment pre-authorisation and UK bank payouts, and repeatable Google Cloud infrastructure managed with Terraform.",
   },
 ];

@@ -8,12 +8,12 @@ Rebuilt with **SolidJS 2.0**, **Vite 8**, **Tailwind CSS v4**, and **Static Site
 
 ## Site Structure & Positioning
 
-Ethereal Technologies operates as a **principal-led software consultancy & product studio** — pairing senior cloud/application consultancy with our flagship in-house product, **[Agora](https://agora.cleaning)**.
+Ethereal Technologies operates as a **principal-led software consultancy & product studio** — pairing senior cloud/application consultancy with our flagship in-house product, **[Agora Cleaning](https://agora.cleaning/)**.
 
 Prerendered routes (`build/`):
 
 * `/` (`index.html`): Principal-led consultancy positioning, client trust strip, 4 core service pillars, Agora flagship spotlight, selected client work preview, and studio credentials.
-* `/agora` (`agora/index.html`): Deep dive into the Agora cleaning marketplace (live on web & Google Play, onboarded cleaners, multi-party Stripe Connect, and the Flutter + NestJS + GraphQL + Neo4j + GCP/Terraform architecture).
+* `/agora` (`agora/index.html`): Deep dive into the Agora cleaning marketplace (live on web & Google Play, independent local cleaners, multi-party Stripe Connect, and the Flutter + NestJS + GraphQL + Neo4j + GCP/Terraform architecture).
 * `/work` (`work/index.html`): Interactive capability filtering across 5 detailed client case studies (Costain, Octopus Energy Hydrogen, Homelink, Sero, Superdry) plus an expandable 13-engagement engineering track record (2013–Present).
 * `/about` (`about/index.html`): Studio working principles, founder profile (Jack Jefferies), cloud certifications (AWS, GCP, Neo4j), and languages.
 * `/contact` (`contact/index.html`): Structured consultancy inquiry form (engagement type, timeline, project context) compiling a `mailto:` draft, accessible post-interaction validation, and one-click email copy.

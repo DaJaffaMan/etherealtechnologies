@@ -24,12 +24,18 @@ export interface AgoraScreenShowcase {
   readonly height: number;
 }
 
+export interface AgoraExternalLink {
+  readonly href: string;
+  readonly label: string;
+}
+
 export interface AgoraTrustPillar {
   readonly id: string;
   readonly tag: string;
   readonly title: string;
   readonly metric: string;
   readonly description: string;
+  readonly link?: AgoraExternalLink;
 }
 
 export type AgoraNodeId = "flutter" | "firebase" | "nestjs" | "neo4j" | "stripe" | "gcp";
@@ -52,6 +58,11 @@ export interface AgoraData {
   readonly lead: string;
   readonly spotlightSummary: string;
   readonly websiteUrl: string;
+  readonly searchUrl: string;
+  readonly howItWorksUrl: string;
+  readonly cleanerCostGuideUrl: string;
+  readonly becomeCleanerUrl: string;
+  readonly askAiUrl: string;
   readonly playStoreUrl: string;
   readonly iconPath: string;
   readonly statusBadge: string;
@@ -70,10 +81,15 @@ export const AGORA: AgoraData = {
   name: "Agora",
   tagline: "Flagship Product · Built & Operated by Ethereal Technologies",
   headline: "Agora — A two-sided cleaning marketplace engineered from the ground up",
-  lead: "Agora is a live production platform connecting UK households with independent local cleaning professionals across web and Google Play. Conceived, architected, and operated in-house by Ethereal Technologies, it combines fintech-grade Stripe escrow protection, room-by-room photo proof, and zero per-lead fees for cleaners.",
+  lead: "Agora is a live production platform connecting UK households with independent local cleaners across web and Google Play. Conceived, architected, and operated in-house by Ethereal Technologies, every booking is Protected with Stripe & 48h Spotless Guarantee (payments pre-authorised and held by Stripe Payments (UK) Ltd, FCA FRN: 900461), backed by room-by-room photo proof, £0 customer booking fees, and £0 per-lead fees for independent, self-employed cleaners.",
   spotlightSummary:
-    "We don't just advise on software architecture — we ship and operate our own. Agora is live on web and Google Play with independent cleaners onboarded, backed by Stripe Escrow Protection, a 48h Spotless Guarantee, Neo4j graph matching, and multi-party Stripe Connect payouts.",
-  websiteUrl: "https://agora.cleaning",
+    "We don't just advise on software architecture — we ship and operate our own. Agora is live on web and Google Play with independent local cleaners onboarded, Protected with Stripe & 48h Spotless Guarantee, £0 customer booking fees, Neo4j graph matching, and multi-party Stripe Connect payouts.",
+  websiteUrl: "https://agora.cleaning/",
+  searchUrl: "https://search.agora.cleaning/",
+  howItWorksUrl: "https://agora.cleaning/how-it-works/",
+  cleanerCostGuideUrl: "https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/",
+  becomeCleanerUrl: "https://agora.cleaning/become-a-cleaner/",
+  askAiUrl: "https://agora.cleaning/ask-ai/",
   playStoreUrl: "https://play.google.com/store/apps/details?id=cleaning.agora&hl=en",
   iconPath: "/agora-icon.webp",
   statusBadge: "Live in Production",
@@ -81,17 +97,17 @@ export const AGORA: AgoraData = {
     {
       label: "Distribution",
       value: "Web & Google Play",
-      detail: "Production cross-platform release live at agora.cleaning and on Google Play.",
+      detail: "Production cross-platform release live on web via Agora Cleaning and on Google Play.",
     },
     {
       label: "Supply Network",
-      value: "Onboarded Cleaners",
-      detail: "Independent local pros with verified profiles, schedules & £0 per-lead fees.",
+      value: "Independent Cleaners",
+      detail: "Independent, self-employed local cleaners with verified profiles, schedules & £0 per-lead fees.",
     },
     {
-      label: "Escrow & Payouts",
+      label: "Payment Protection",
       value: "Stripe Connect",
-      detail: "Pre-authorised escrow checkout, 48h Spotless Guarantee & ~88% pro take-home.",
+      detail: "Protected with Stripe & 48h Spotless Guarantee, £0 customer booking fees & ~88% cleaner take-home.",
     },
     {
       label: "Engineering Ownership",
@@ -115,7 +131,7 @@ export const AGORA: AgoraData = {
       badge: "DISCOVERY & TRUST",
       title: "Verified Pro Profiles & Before/After Proof",
       caption:
-        "Stripe-verified cleaner badges, lockbox return reliability scores, and interactive before/after restoration galleries.",
+        "Stripe-verified independent cleaner badges, lockbox return reliability scores, and interactive before/after restoration galleries.",
       lightSrc: "/agora-screens/light/cleaner-profile.webp",
       darkSrc: "/agora-screens/dark/cleaner-profile.webp",
       alt: "Agora mobile screen showing a verified cleaner profile with before and after restoration photos",
@@ -136,33 +152,41 @@ export const AGORA: AgoraData = {
     },
     {
       id: "payout-settings",
-      badge: "FINTECH & ESCROW",
-      title: "Stripe Escrow & 10% Fair Payouts",
+      badge: "PAYMENTS & PAYOUTS",
+      title: "Protected Stripe Payouts & 10% Fair Fees",
       caption:
-        "24-hour escrow clearance, instant cash-out via Stripe Connect, and transparent fee reporting (~88% cleaner take-home).",
+        "24-hour post-clean clearance, instant cash-out via Stripe Connect, and transparent fee reporting (~88% independent cleaner take-home).",
       lightSrc: "/agora-screens/light/payout-settings.webp",
       darkSrc: "/agora-screens/dark/payout-settings.webp",
-      alt: "Agora earnings and payouts screen showing Stripe escrow balance, instant cash out, and flat 10% fee breakdown",
+      alt: "Agora earnings and payouts screen showing Stripe Connect payout balance, instant cash out, and flat 10% fee breakdown",
       width: 873,
       height: 1806,
     },
   ],
   trustPillars: [
     {
-      id: "escrow",
+      id: "payment-protection",
       tag: "PAYMENT SAFETY",
-      title: "Stripe Escrow Protection",
-      metric: "Charged After Clean",
+      title: "Protected with Stripe & 48h Spotless Guarantee",
+      metric: "£0 Customer Booking Fees",
       description:
-        "Customer funds are pre-authorised at booking and held safely in Stripe Connect escrow until the clean is verified complete.",
+        "Customer payments are pre-authorised and held by Stripe Payments (UK) Ltd (FCA FRN: 900461) until after the clean is completed, with £0 customer booking fees.",
+      link: {
+        href: "https://agora.cleaning/how-it-works/",
+        label: "How Agora Works",
+      },
     },
     {
       id: "spotless",
       tag: "QUALITY GUARANTEE",
       title: "48h Spotless Guarantee & Photo Proof",
-      metric: "Room-by-Room Proof",
+      metric: "Up to 100% Covered",
       description:
-        "Cleaners complete interactive room checklists with timestamped before/after photos, backed by a 48-hour spotless resolution guarantee.",
+        "Independent local cleaners complete interactive room checklists with timestamped before/after photos, backed by our 48-hour Spotless Guarantee covering up to 100% of what the customer paid for the clean (£0 customer booking fees).",
+      link: {
+        href: "https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/",
+        label: "UK Cleaner Cost Guide",
+      },
     },
     {
       id: "fair-fees",
@@ -170,7 +194,11 @@ export const AGORA: AgoraData = {
       title: "£0 Per-Lead Fees · Flat 10% Commission",
       metric: "~88% Net Take-Home",
       description:
-        "Cleaners keep 100% of tips and pay zero pay-to-bid lead charges — taking home ~88% versus 30–45% traditional agency margins.",
+        "Independent, self-employed cleaners keep 100% of tips and pay £0 pay-to-bid lead charges — taking home ~88% instead of losing 30–45% to traditional intermediary mark-ups.",
+      link: {
+        href: "https://agora.cleaning/become-a-cleaner/",
+        label: "Become an Independent Cleaner",
+      },
     },
     {
       id: "lockbox",
@@ -189,7 +217,7 @@ export const AGORA: AgoraData = {
       layer: "CLIENT LAYER",
       role: "Cross-Platform Mobile & Web App",
       summary:
-        "Single Flutter codebase delivering native Android (Google Play) and responsive web experiences for homeowners and independent cleaners.",
+        "Single Flutter codebase delivering native Android (Google Play) and responsive web experiences for homeowners and independent local cleaners.",
       decisions: [
         "Unified booking wizard with property blueprint estimator & tiered add-ons",
         "In-flight cleaner checklist UI with structured before/after photo proof upload",
@@ -223,7 +251,7 @@ export const AGORA: AgoraData = {
       decisions: [
         "Single typed GraphQL contract shared across mobile, search web, and admin portals",
         "Deterministic booking lifecycle state machine (Confirmed → In Progress → Verified)",
-        "Idempotent Stripe webhook handlers preventing duplicate payout or escrow transitions",
+        "Idempotent Stripe webhook handlers preventing duplicate payment capture or payout transitions",
       ],
       technologies: ["NestJS", "Fastify", "Apollo GraphQL", "TypeScript"],
     },
@@ -246,16 +274,16 @@ export const AGORA: AgoraData = {
       id: "stripe",
       step: "05",
       label: "Stripe Connect",
-      layer: "FINTECH & ESCROW",
-      role: "Multi-Party Escrow & Payouts",
+      layer: "PAYMENTS & PAYOUTS",
+      role: "Pre-Authorised Payments & Payouts",
       summary:
-        "Handles customer pre-authorisations, escrow holds, automated 10% platform fee splits, instant payouts, and cleaner identity KYC.",
+        "Handles customer payment pre-authorisations and holds via Stripe Payments (UK) Ltd (FCA FRN: 900461), automated 10% platform fee splits, instant payouts, and independent cleaner identity KYC.",
       decisions: [
-        "Pre-authorised payment intents that capture/release post-clean rather than upfront risk",
-        "Transparent fee splitting preserving 100% of tips & ~88% net take-home for pros",
+        "Pre-authorised payment intents captured post-clean rather than upfront risk",
+        "Transparent fee splitting preserving 100% of tips & ~88% net take-home for independent cleaners",
         "Built-in Stripe Connect onboarding and automated UK bank settlement",
       ],
-      technologies: ["Stripe Connect", "Escrow Flows", "Connect KYC", "Webhooks"],
+      technologies: ["Stripe Connect", "Pre-Auth Capture", "Connect KYC", "Webhooks"],
     },
     {
       id: "gcp",
@@ -304,7 +332,7 @@ export const AGORA: AgoraData = {
     "Operating Agora in production means Ethereal Technologies navigates the exact same trade-offs your engineering leadership faces every week: shipping user value quickly without accumulating fragile shortcuts, keeping cloud bills lean, passing mobile store reviews, and maintaining zero-downtime payment flows.",
   whyItMattersPoints: [
     "Proven zero-to-one execution across mobile, API, graph data, and cloud IaC",
-    "First-hand accountability for reliability, security boundaries, and Stripe escrow compliance",
+    "First-hand accountability for reliability, security boundaries, and Stripe Connect payment compliance",
     "Pragmatic prioritisation — engineering decisions tied directly to business outcomes",
   ],
 };
