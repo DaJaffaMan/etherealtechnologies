@@ -39,13 +39,16 @@ export const WorkPage: Component = () => {
         jsonLd={buildWorkGraph()}
       />
 
-      <section class="pt-14 pb-16 px-5">
+      <section class="hero-backdrop pt-12 pb-16 px-5">
         <div class="max-w-5xl mx-auto">
-          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0 mb-2">
-            Case Studies &amp; Track Record
-          </p>
+          <div class="inline-flex mb-3">
+            <span class="glass-pill glass-pill-sky">
+              <span class="status-dot-sky" aria-hidden="true" />
+              <span>Case Studies &amp; Track Record</span>
+            </span>
+          </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            Selected Client Engagements
+            Selected Client <span class="text-gradient-pop">Engagements</span>
           </h1>
           <p class="mt-3 text-base max-w-2xl leading-relaxed text-[var(--text-secondary)]">
             Over a decade delivering resilient production systems across clean energy, national
@@ -65,10 +68,10 @@ export const WorkPage: Component = () => {
                   aria-pressed={activeFilter() === tab.id ? "true" : "false"}
                   onClick={() => setActiveFilter(tab.id)}
                   class={[
-                    "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border cursor-pointer transition-colors",
+                    "px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border cursor-pointer transition-colors",
                     activeFilter() === tab.id
-                      ? "bg-[var(--accent-soft)] border-[var(--border-accent)] text-[var(--accent-text)] font-semibold"
-                      : "bg-[var(--surface-card)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+                      ? "btn-primary font-semibold"
+                      : "btn-glass text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
                   ]}
                 >
                   {tab.label}
@@ -81,7 +84,7 @@ export const WorkPage: Component = () => {
           <div class="mt-8 space-y-5">
             <For each={filteredStudies()}>
               {(study) => (
-                <article class="studio-card rounded-2xl p-6 sm:p-7">
+                <article class="studio-card studio-card-interactive rounded-2xl p-6 sm:p-7">
                   <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div class="text-xs font-mono text-[var(--accent-text)] uppercase">
@@ -146,7 +149,7 @@ export const WorkPage: Component = () => {
           </div>
 
           {/* Expandable Full Track Record */}
-          <div class="mt-10 studio-card rounded-2xl p-5 sm:p-6">
+          <div class="mt-10 studio-card rounded-2xl p-5 sm:p-6 reveal-on-scroll">
             <button
               type="button"
               aria-expanded={trackRecordOpen() ? "true" : "false"}
@@ -216,7 +219,7 @@ export const WorkPage: Component = () => {
           </div>
 
           {/* CTA */}
-          <div class="mt-10 flex flex-wrap items-center justify-between gap-4 studio-card-accent rounded-2xl p-6">
+          <div class="mt-10 flex flex-wrap items-center justify-between gap-4 studio-card-accent rounded-2xl p-6 reveal-on-scroll">
             <div>
               <h2 class="text-lg font-bold text-[var(--text-primary)] m-0">
                 Have a complex system or modernisation milestone ahead?
@@ -227,7 +230,7 @@ export const WorkPage: Component = () => {
             </div>
             <a
               href="/contact"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline shrink-0"
+              class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold no-underline shrink-0"
             >
               <span>Start a Conversation</span>
               <ArrowRightIcon class="w-4 h-4" />

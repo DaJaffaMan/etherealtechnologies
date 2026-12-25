@@ -5,7 +5,7 @@ import { ExternalLinkIcon, GithubIcon, LinkedinIcon } from "./Icons";
 
 export const SiteFooter: Component = () => {
   return (
-    <footer class="border-t border-[var(--border-hairline)] py-8 px-5 text-xs text-[var(--text-secondary)]">
+    <footer class="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--surface-header)] backdrop-blur-md py-8 px-5 text-xs text-[var(--text-secondary)]">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex flex-col gap-1">
           <p class="m-0 font-medium text-[var(--text-primary)]">

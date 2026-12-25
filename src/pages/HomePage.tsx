@@ -25,23 +25,28 @@ export const HomePage: Component = () => {
       />
 
       {/* Hero Section */}
-      <section class="hero-backdrop pt-14 pb-12 px-5">
+      <section class="hero-backdrop pt-12 pb-12 px-5">
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-wrap items-center gap-2.5 mb-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--accent-soft)] border border-[var(--border-accent)] text-[var(--accent-text)]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <div class="glass-pill glass-pill-emerald">
+              <span class="status-dot-emerald" aria-hidden="true" />
               <span>
                 {SITE.tagline} · {SITE.location}
               </span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium studio-surface-subtle text-[var(--text-secondary)]">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <div class="glass-pill glass-pill-sky">
+              <span class="status-dot-sky" aria-hidden="true" />
               <span>{AVAILABILITY.status}</span>
+            </div>
+            <div class="glass-pill glass-pill-amber">
+              <span class="status-dot-amber" aria-hidden="true" />
+              <span>Creators of Agora · Live in UK</span>
             </div>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl leading-[1.12] text-[var(--text-primary)]">
-            We architect resilient systems for ambitious teams — and build our own products.
+            We architect <span class="text-gradient-pop">resilient systems</span> for ambitious teams
+            — and build our own products.
           </h1>
 
           <p class="mt-5 text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--text-secondary)]">
@@ -55,28 +60,91 @@ export const HomePage: Component = () => {
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href="/contact"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Discuss an Engagement</span>
               <ArrowRightIcon class="w-4 h-4" />
             </a>
             <a
               href="/agora"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+              class="btn-glass inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Explore Agora</span>
               <ArrowRightIcon class="w-4 h-4 text-[var(--accent-text)]" />
             </a>
           </div>
 
+          {/* 4-Card Glass Proof Strip */}
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="studio-card studio-card-interactive rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--text-secondary)]">
+                  Principal Delivery
+                </span>
+                <span class="status-dot-emerald" aria-hidden="true" />
+              </div>
+              <div class="mt-2 text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text-primary)] font-[var(--font-display)]">
+                10+ Years
+              </div>
+              <p class="mt-1 mb-0 text-xs text-[var(--text-secondary)]">
+                Direct hands-on architecture &amp; execution
+              </p>
+            </div>
+
+            <div class="studio-card studio-card-interactive rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--text-secondary)]">
+                  Multi-Cloud IaC
+                </span>
+                <span class="status-dot-sky" aria-hidden="true" />
+              </div>
+              <div class="mt-2 text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text-primary)] font-[var(--font-display)]">
+                AWS &amp; GCP
+              </div>
+              <p class="mt-1 mb-0 text-xs text-[var(--text-secondary)]">
+                Certified cloud &amp; Terraform estates
+              </p>
+            </div>
+
+            <div class="studio-card studio-card-interactive rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--text-secondary)]">
+                  Flagship Product
+                </span>
+                <span class="glass-pill glass-pill-emerald !py-0.5 !px-2 !text-[11px]">Live</span>
+              </div>
+              <div class="mt-2 text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text-primary)] font-[var(--font-display)]">
+                Agora Platform
+              </div>
+              <p class="mt-1 mb-0 text-xs text-[var(--text-secondary)]">
+                Web &amp; Google Play · Stripe Connect
+              </p>
+            </div>
+
+            <div class="studio-card studio-card-interactive rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--text-secondary)]">
+                  Consultancy Slots
+                </span>
+                <span class="glass-pill glass-pill-amber !py-0.5 !px-2 !text-[11px]">Q1 / Q2</span>
+              </div>
+              <div class="mt-2 text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text-primary)] font-[var(--font-display)]">
+                Select Availability
+              </div>
+              <p class="mt-1 mb-0 text-xs text-[var(--text-secondary)]">
+                Audits, embedded delivery &amp; 0-to-1 builds
+              </p>
+            </div>
+          </div>
+
           {/* Client Trust Strip */}
-          <div class="mt-12 pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-x-8 gap-y-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+          <div class="mt-10 pt-6 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] mr-2">
               Delivered for teams at
             </span>
             <For each={CLIENT_ORGS}>
               {(org) => (
-                <span class="text-sm font-bold tracking-tight text-[var(--text-primary)] opacity-85">
+                <span class="px-3 py-1 rounded-full studio-surface-subtle text-xs sm:text-sm font-semibold tracking-tight text-[var(--text-primary)]">
                   {org}
                 </span>
               )}
@@ -86,7 +154,7 @@ export const HomePage: Component = () => {
       </section>
 
       {/* Consultancy Service Pillars */}
-      <section class="py-12 px-5">
+      <section class="py-12 px-5 reveal-on-scroll">
         <div class="max-w-6xl mx-auto">
           <div class="mb-8">
             <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
@@ -127,7 +195,7 @@ export const HomePage: Component = () => {
       </section>
 
       {/* Packaged Engagement Models */}
-      <section class="py-10 px-5">
+      <section class="py-10 px-5 reveal-on-scroll">
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -189,7 +257,7 @@ export const HomePage: Component = () => {
       </section>
 
       {/* Flagship Product Spotlight: Agora */}
-      <section class="py-12 px-5">
+      <section class="py-12 px-5 reveal-on-scroll">
         <div class="max-w-6xl mx-auto">
           <div class="studio-card-accent rounded-3xl p-6 sm:p-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -201,14 +269,15 @@ export const HomePage: Component = () => {
                     width="44"
                     height="44"
                     decoding="async"
-                    class="w-11 h-11 rounded-xl object-cover border border-[var(--border-accent)] shrink-0"
+                    class="w-11 h-11 rounded-xl object-cover border border-[var(--border-accent)] shrink-0 shadow-[0_0_18px_-4px_var(--shadow-cta)]"
                   />
                   <div>
                     <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
                       {AGORA.tagline}
                     </p>
-                    <span class="inline-block mt-1 text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)]">
-                      {AGORA.statusBadge}
+                    <span class="glass-pill glass-pill-emerald mt-1 !py-0.5 !px-2.5 !text-[11px] font-mono">
+                      <span class="status-dot-emerald" aria-hidden="true" />
+                      <span>{AGORA.statusBadge}</span>
                     </span>
                   </div>
                 </div>
@@ -223,7 +292,7 @@ export const HomePage: Component = () => {
                 <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <For each={AGORA.highlights}>
                     {(item) => (
-                      <div class="studio-surface-subtle rounded-xl p-3">
+                      <div class="studio-surface-subtle rounded-xl p-3.5">
                         <div class="text-[var(--text-secondary)]">{item.label}</div>
                         <div class="font-bold mt-0.5 text-sm text-[var(--text-primary)]">
                           {item.value}
@@ -236,7 +305,7 @@ export const HomePage: Component = () => {
                 <div class="mt-5 flex flex-wrap gap-2">
                   <For each={AGORA.stackBadges.slice(0, 6)}>
                     {(badge) => (
-                      <span class="px-2.5 py-1 rounded-md text-xs font-mono studio-surface-subtle text-[var(--text-primary)]">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-mono studio-surface-subtle text-[var(--text-primary)]">
                         {badge}
                       </span>
                     )}
@@ -246,7 +315,7 @@ export const HomePage: Component = () => {
                 <div class="mt-6 flex flex-wrap gap-3">
                   <a
                     href="/agora"
-                    class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+                    class="btn-primary inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
                   >
                     <span>Explore Agora Architecture &amp; Screens</span>
                     <ArrowRightIcon class="w-4 h-4" />
@@ -255,31 +324,33 @@ export const HomePage: Component = () => {
                     href={AGORA.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
+                    class="btn-glass inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
                   >
                     <span>Agora Cleaning</span>
-                    <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0" />
+                    <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0 text-[var(--accent-text)]" />
                   </a>
                 </div>
               </div>
 
               <div class="lg:col-span-5 flex flex-col items-center">
-                <div class="studio-surface-subtle rounded-3xl p-4 sm:p-5 w-full max-w-[300px] flex flex-col items-center">
-                  <ThemePicture
-                    lightSrc={spotlightScreen.lightSrc}
-                    darkSrc={spotlightScreen.darkSrc}
-                    alt={spotlightScreen.alt}
-                    width={spotlightScreen.width}
-                    height={spotlightScreen.height}
-                    loading="lazy"
-                    class="w-full max-w-[230px] h-auto rounded-2xl"
-                  />
-                  <div class="mt-3 text-center">
-                    <div class="text-[11px] font-mono text-[var(--accent-text)]">
-                      {spotlightScreen.badge}
-                    </div>
-                    <div class="text-xs font-semibold text-[var(--text-primary)] mt-0.5">
-                      {spotlightScreen.title}
+                <div class="device-glow w-full max-w-[300px]">
+                  <div class="studio-card rounded-3xl p-4 sm:p-5 flex flex-col items-center">
+                    <ThemePicture
+                      lightSrc={spotlightScreen.lightSrc}
+                      darkSrc={spotlightScreen.darkSrc}
+                      alt={spotlightScreen.alt}
+                      width={spotlightScreen.width}
+                      height={spotlightScreen.height}
+                      loading="lazy"
+                      class="w-full max-w-[230px] h-auto rounded-2xl shadow-lg"
+                    />
+                    <div class="mt-3 text-center">
+                      <div class="text-[11px] font-mono text-[var(--accent-secondary-text)]">
+                        {spotlightScreen.badge}
+                      </div>
+                      <div class="text-xs font-semibold text-[var(--text-primary)] mt-0.5">
+                        {spotlightScreen.title}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -290,7 +361,7 @@ export const HomePage: Component = () => {
       </section>
 
       {/* Selected Client Work Preview */}
-      <section class="py-12 px-5">
+      <section class="py-12 px-5 reveal-on-scroll">
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -349,8 +420,8 @@ export const HomePage: Component = () => {
       />
 
       {/* Principal & Credentials Confidence Band */}
-      <section class="py-10 px-5 pb-16">
-        <div class="max-w-6xl mx-auto studio-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <section class="py-10 px-5 pb-16 reveal-on-scroll">
+        <div class="max-w-6xl mx-auto studio-card-accent rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="flex items-start sm:items-center gap-4">
             <img
               src="/profile.webp"
@@ -359,7 +430,7 @@ export const HomePage: Component = () => {
               height="64"
               loading="lazy"
               decoding="async"
-              class="w-16 h-16 rounded-2xl object-cover border border-[var(--border-accent)] shrink-0"
+              class="w-16 h-16 rounded-2xl object-cover border border-[var(--border-accent-strong)] shrink-0 shadow-[0_0_20px_-6px_var(--shadow-cta)]"
             />
             <div>
               <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
@@ -384,13 +455,13 @@ export const HomePage: Component = () => {
           <div class="flex flex-wrap gap-3 shrink-0">
             <a
               href="/about"
-              class="px-4 py-2 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
+              class="btn-glass px-4 py-2 rounded-full text-sm font-semibold no-underline"
             >
               About the Studio
             </a>
             <a
               href="/contact"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="btn-primary inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold no-underline"
             >
               <span>Book an Intro Call</span>
               <ArrowRightIcon class="w-4 h-4" />

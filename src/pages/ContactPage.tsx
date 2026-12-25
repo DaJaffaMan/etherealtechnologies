@@ -93,20 +93,20 @@ export const ContactPage: Component = () => {
         jsonLd={buildContactGraph()}
       />
 
-      <section class="pt-14 pb-16 px-5">
+      <section class="hero-backdrop pt-12 pb-16 px-5">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Direct Contact Details */}
           <div class="md:col-span-5 space-y-5">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3 bg-[var(--accent-soft)] border border-[var(--border-accent)] text-[var(--accent-text)]">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+              <div class="glass-pill glass-pill-emerald mb-3">
+                <span class="status-dot-emerald" aria-hidden="true" />
                 <span>{AVAILABILITY.status}</span>
               </div>
               <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0 mb-2">
                 Get in Touch
               </p>
               <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                Let's talk about your next system.
+                Let's talk about your <span class="text-gradient-pop">next system</span>.
               </h1>
               <p class="text-sm sm:text-base mt-3 leading-relaxed text-[var(--text-secondary)]">
                 {AVAILABILITY.detail}. Available for targeted cloud architecture engagements, legacy
@@ -145,7 +145,7 @@ export const ContactPage: Component = () => {
             <form
               ref={(el) => (formEl = el)}
               onSubmit={handleSubmit}
-              class="studio-card rounded-2xl p-6 sm:p-7 space-y-5"
+              class="studio-card-accent rounded-2xl p-6 sm:p-7 space-y-5"
             >
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -300,14 +300,14 @@ export const ContactPage: Component = () => {
               <div class="flex flex-wrap gap-3">
                 <button
                   type="submit"
-                  class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors border-0 cursor-pointer"
+                  class="btn-primary px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
                 >
                   Open Draft in Email Client
                 </button>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors cursor-pointer"
+                  class="btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
                 >
                   <Show
                     when={copied()}

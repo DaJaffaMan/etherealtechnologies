@@ -13,7 +13,7 @@ export interface FaqSectionProps {
 
 export const FaqSection: Component<FaqSectionProps> = (props) => {
   return (
-    <section class="py-10 px-5">
+    <section class="py-10 px-5 reveal-on-scroll">
       <div class={["mx-auto", props.containerClass ?? "max-w-5xl"]}>
         <div class="mb-6">
           <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">

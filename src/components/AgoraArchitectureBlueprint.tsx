@@ -11,7 +11,7 @@ export const AgoraArchitectureBlueprint: Component = () => {
   });
 
   return (
-    <div class="studio-card rounded-3xl p-5 sm:p-7 space-y-6">
+    <div class="studio-card-accent rounded-3xl p-5 sm:p-7 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <p class="text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] m-0">
@@ -21,7 +21,7 @@ export const AgoraArchitectureBlueprint: Component = () => {
             Inspect the live Agora production topology
           </h3>
         </div>
-        <span class="text-xs text-[var(--text-secondary)]">
+        <span class="glass-pill glass-pill-sky !py-1 !px-3 self-start sm:self-auto">
           Select any node to inspect architectural decisions
         </span>
       </div>
@@ -76,10 +76,10 @@ export const AgoraArchitectureBlueprint: Component = () => {
                 aria-pressed={selectedId() === node.id ? "true" : "false"}
                 onClick={() => setSelectedId(node.id)}
                 class={[
-                  "text-left rounded-2xl p-4 border cursor-pointer transition-all",
+                  "text-left rounded-2xl p-4 border cursor-pointer transition-all backdrop-blur-md",
                   selectedId() === node.id
-                    ? "bg-[var(--surface-card)] border-[var(--accent)] shadow-[0_0_0_2px_var(--accent-soft)]"
-                    : "bg-[var(--surface-subtle)] border-[var(--border-hairline)] hover:border-[var(--border-accent)]",
+                    ? "bg-[var(--accent-soft)] border-[var(--accent)] shadow-[0_0_24px_-6px_var(--shadow-cta),inset_0_1px_0_var(--border-glass-highlight)]"
+                    : "studio-surface-subtle hover:border-[var(--border-accent-strong)] motion-safe:hover:-translate-y-0.5",
                 ]}
               >
                 <div class="flex items-center justify-between gap-2">
@@ -90,7 +90,7 @@ export const AgoraArchitectureBlueprint: Component = () => {
                     class={[
                       "w-2 h-2 rounded-full",
                       selectedId() === node.id
-                        ? "bg-[var(--accent)]"
+                        ? "status-dot-emerald"
                         : "bg-[var(--border-hairline)]",
                     ]}
                     aria-hidden="true"
@@ -109,21 +109,21 @@ export const AgoraArchitectureBlueprint: Component = () => {
       {/* Live Inspector Panel */}
       <div
         aria-live="polite"
-        class="studio-surface-subtle rounded-2xl p-5 sm:p-6 border border-[var(--border-accent)]"
+        class="studio-surface-subtle rounded-2xl p-5 sm:p-6 border border-[var(--border-accent-strong)] backdrop-blur-lg"
       >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-mono text-[var(--accent-text)] uppercase">
+            <span class="glass-pill glass-pill-sky !py-0.5 !px-2.5 !text-[11px] font-mono uppercase">
               Selected Node · {activeNode().layer}
             </span>
-            <h4 class="text-lg font-bold text-[var(--text-primary)] mt-0.5 m-0">
+            <h4 class="text-lg font-bold text-[var(--text-primary)] mt-2 m-0">
               {activeNode().label} — {activeNode().role}
             </h4>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <For each={activeNode().technologies}>
               {(tech) => (
-                <span class="px-2.5 py-0.5 rounded-md text-xs font-mono studio-card text-[var(--text-primary)]">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono studio-card text-[var(--text-primary)]">
                   {tech}
                 </span>
               )}

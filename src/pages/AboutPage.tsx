@@ -34,16 +34,20 @@ export const AboutPage: Component = () => {
         jsonLd={buildAboutGraph()}
       />
 
-      <section class="pt-14 pb-16 px-5">
+      <section class="hero-backdrop pt-12 pb-16 px-5">
         <div class="max-w-5xl mx-auto">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Narrative */}
             <div class="lg:col-span-7 space-y-5">
-              <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
-                About {SITE.name}
-              </p>
+              <div class="inline-flex">
+                <span class="glass-pill glass-pill-emerald">
+                  <span class="status-dot-emerald" aria-hidden="true" />
+                  <span>About {SITE.name}</span>
+                </span>
+              </div>
               <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-                Direct access to principal-level software engineering.
+                Direct access to <span class="text-gradient-pop">principal-level</span> software
+                engineering.
               </h1>
               <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
                 Founded in Bristol by{" "}
@@ -67,7 +71,7 @@ export const AboutPage: Component = () => {
                 <h2 class="text-lg font-bold text-[var(--text-primary)]">How We Work</h2>
                 <For each={PRINCIPLES}>
                   {(principle) => (
-                    <div class="studio-card rounded-2xl p-5">
+                    <div class="studio-card studio-card-interactive rounded-2xl p-5">
                       <h3 class="text-sm sm:text-base font-bold text-[var(--text-primary)] m-0">
                         {principle.title}
                       </h3>
@@ -82,7 +86,7 @@ export const AboutPage: Component = () => {
 
             {/* Principal Profile & Credentials Column */}
             <aside class="lg:col-span-5 space-y-4">
-              <div class="studio-card rounded-2xl p-6">
+              <div class="studio-card-accent rounded-2xl p-6">
                 <div class="flex items-center gap-4">
                   <img
                     src="/profile.webp"
@@ -90,7 +94,7 @@ export const AboutPage: Component = () => {
                     width="80"
                     height="80"
                     decoding="async"
-                    class="w-20 h-20 rounded-2xl object-cover border border-[var(--border-accent)] shrink-0"
+                    class="w-20 h-20 rounded-2xl object-cover border border-[var(--border-accent-strong)] shrink-0 shadow-[0_0_24px_-6px_var(--shadow-cta)]"
                   />
                   <div>
                     <h2 class="text-lg font-bold text-[var(--text-primary)] m-0">{SITE.founder}</h2>
@@ -109,7 +113,7 @@ export const AboutPage: Component = () => {
                     href={SITE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] no-underline"
+                    class="btn-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium no-underline"
                   >
                     <GithubIcon class="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -118,7 +122,7 @@ export const AboutPage: Component = () => {
                     href={SITE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] no-underline"
+                    class="btn-glass inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium no-underline"
                   >
                     <LinkedinIcon class="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
@@ -172,7 +176,7 @@ export const AboutPage: Component = () => {
 
               <a
                 href="/contact"
-                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+                class="btn-primary w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold no-underline"
               >
                 <span>Start a Project Inquiry</span>
                 <ArrowRightIcon class="w-4 h-4" />

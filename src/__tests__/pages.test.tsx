@@ -307,6 +307,30 @@ describe("Ethereal Technologies pages & routing", () => {
     }
   });
 
+  it("syncs aria-expanded on the mobile Menu button with #site-menu popover toggle events", () => {
+    const host = mountRoute("/");
+    const menuBtn = host.querySelector<HTMLButtonElement>("button.menu-button");
+    const menuEl = host.querySelector<HTMLUListElement>("#site-menu");
+
+    expect(menuBtn).not.toBeNull();
+    expect(menuEl).not.toBeNull();
+    expect(menuBtn?.getAttribute("aria-expanded")).toBe("false");
+
+    const openEvent = new Event("toggle");
+    Object.defineProperty(openEvent, "newState", { value: "open" });
+    menuEl?.dispatchEvent(openEvent);
+    flush();
+
+    expect(menuBtn?.getAttribute("aria-expanded")).toBe("true");
+
+    const closeEvent = new Event("toggle");
+    Object.defineProperty(closeEvent, "newState", { value: "closed" });
+    menuEl?.dispatchEvent(closeEvent);
+    flush();
+
+    expect(menuBtn?.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("contains zero stale legal or unlaunched Agora copy in DOM, data, FAQs, or JSON-LD", () => {
     const agoraHost = mountRoute("/agora");
     const corpus = [

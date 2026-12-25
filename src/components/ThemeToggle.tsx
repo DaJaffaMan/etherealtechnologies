@@ -60,7 +60,7 @@ export const ThemeToggle: Component = () => {
         effectiveScheme() === "dark" ? "Switch to light theme" : "Switch to dark theme"
       }
       title={effectiveScheme() === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      class="theme-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors"
+      class="theme-toggle-btn btn-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer"
     >
       <span class="icon-when-dark items-center gap-1.5">
         <SunIcon class="w-3.5 h-3.5 text-[var(--accent-text)]" />

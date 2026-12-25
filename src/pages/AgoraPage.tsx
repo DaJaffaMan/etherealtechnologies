@@ -8,6 +8,20 @@ import { ArrowRightIcon, CheckIcon, ExternalLinkIcon } from "../components/Icons
 import { SeoHead } from "../components/SeoHead";
 import { ThemePicture } from "../components/ThemePicture";
 
+const HIGHLIGHT_DOT_CLASSES = [
+  "status-dot-sky",
+  "status-dot-emerald",
+  "status-dot-amber",
+  "status-dot-emerald",
+] as const;
+
+const TRUST_PILL_CLASSES = [
+  "glass-pill-emerald",
+  "glass-pill-sky",
+  "glass-pill-amber",
+  "glass-pill-emerald",
+] as const;
+
 export const AgoraPage: Component = () => {
   return (
     <div class="page-enter">
@@ -19,24 +33,35 @@ export const AgoraPage: Component = () => {
       />
 
       {/* Hero */}
-      <section class="hero-backdrop pt-14 pb-12 px-5">
+      <section class="hero-backdrop pt-12 pb-12 px-5">
         <div class="max-w-5xl mx-auto">
-          <div class="flex items-center gap-3 mb-5">
+          <div class="flex items-center gap-3 mb-4">
             <img
               src={AGORA.iconPath}
               alt="Agora logo"
               width="48"
               height="48"
               decoding="async"
-              class="w-12 h-12 rounded-2xl object-cover border border-[var(--border-accent)]"
+              class="w-12 h-12 rounded-2xl object-cover border border-[var(--border-accent-strong)] shadow-[0_0_20px_-4px_var(--shadow-cta)]"
             />
             <div>
               <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
                 {AGORA.tagline}
               </p>
-              <span class="inline-block mt-1 text-xs font-mono px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-text)]">
-                {AGORA.statusBadge}
-              </span>
+              <div class="mt-1.5 flex flex-wrap gap-2">
+                <span class="glass-pill glass-pill-emerald !py-0.5 !px-2.5 !text-[11px] font-mono">
+                  <span class="status-dot-emerald" aria-hidden="true" />
+                  <span>{AGORA.statusBadge}</span>
+                </span>
+                <span class="glass-pill glass-pill-sky !py-0.5 !px-2.5 !text-[11px]">
+                  <span class="status-dot-sky" aria-hidden="true" />
+                  <span>Web &amp; Google Play</span>
+                </span>
+                <span class="glass-pill glass-pill-amber !py-0.5 !px-2.5 !text-[11px]">
+                  <span class="status-dot-amber" aria-hidden="true" />
+                  <span>£0 Customer Booking Fees</span>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -53,7 +78,7 @@ export const AgoraPage: Component = () => {
               href={AGORA.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="btn-primary inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Agora Cleaning</span>
               <ExternalLinkIcon class="w-4 h-4 shrink-0" />
@@ -62,7 +87,7 @@ export const AgoraPage: Component = () => {
               href={AGORA.searchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+              class="btn-glass inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Find Independent Local Cleaners</span>
               <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
@@ -71,23 +96,29 @@ export const AgoraPage: Component = () => {
               href={AGORA.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+              class="btn-glass inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Google Play Store</span>
-              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
+              <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-secondary-text)] shrink-0" />
             </a>
           </div>
         </div>
       </section>
 
       {/* Platform Reality / Snapshot */}
-      <section class="py-8 px-5">
+      <section class="py-8 px-5 reveal-on-scroll">
         <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <For each={AGORA.highlights}>
-            {(item) => (
-              <div class="studio-card rounded-2xl p-5">
-                <div class="text-xs font-mono text-[var(--accent-text)] uppercase">
-                  {item.label}
+            {(item, idx) => (
+              <div class="studio-card studio-card-interactive rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-mono text-[var(--accent-text)] uppercase">
+                    {item.label}
+                  </div>
+                  <span
+                    class={HIGHLIGHT_DOT_CLASSES[idx() % HIGHLIGHT_DOT_CLASSES.length]}
+                    aria-hidden="true"
+                  />
                 </div>
                 <div class="text-lg font-bold mt-1.5 text-[var(--text-primary)]">{item.value}</div>
                 <p class="text-xs mt-2 leading-relaxed text-[var(--text-secondary)] m-0">
@@ -100,7 +131,7 @@ export const AgoraPage: Component = () => {
       </section>
 
       {/* Theme-Aware Live Product Screens */}
-      <section class="py-10 px-5">
+      <section class="py-10 px-5 reveal-on-scroll">
         <div class="max-w-5xl mx-auto">
           <div class="mb-6">
             <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
@@ -115,19 +146,21 @@ export const AgoraPage: Component = () => {
             <For each={AGORA.screens}>
               {(screen) => (
                 <article class="studio-card studio-card-interactive rounded-2xl p-5 flex flex-col justify-between">
-                  <div class="studio-surface-subtle rounded-2xl p-4 flex justify-center">
-                    <ThemePicture
-                      lightSrc={screen.lightSrc}
-                      darkSrc={screen.darkSrc}
-                      alt={screen.alt}
-                      width={screen.width}
-                      height={screen.height}
-                      loading="lazy"
-                      class="w-full max-w-[215px] h-auto rounded-xl"
-                    />
+                  <div class="device-glow">
+                    <div class="studio-surface-subtle rounded-2xl p-4 flex justify-center">
+                      <ThemePicture
+                        lightSrc={screen.lightSrc}
+                        darkSrc={screen.darkSrc}
+                        alt={screen.alt}
+                        width={screen.width}
+                        height={screen.height}
+                        loading="lazy"
+                        class="w-full max-w-[215px] h-auto rounded-xl shadow-lg"
+                      />
+                    </div>
                   </div>
                   <div class="mt-4">
-                    <div class="text-[11px] font-mono text-[var(--accent-text)]">
+                    <div class="text-[11px] font-mono text-[var(--accent-secondary-text)]">
                       {screen.badge}
                     </div>
                     <h3 class="text-base font-bold mt-1 text-[var(--text-primary)]">
@@ -145,7 +178,7 @@ export const AgoraPage: Component = () => {
       </section>
 
       {/* Marketplace Trust & Fintech Differentiators */}
-      <section class="py-10 px-5">
+      <section class="py-10 px-5 reveal-on-scroll">
         <div class="max-w-5xl mx-auto">
           <div class="mb-6">
             <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)] m-0">
@@ -158,12 +191,17 @@ export const AgoraPage: Component = () => {
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <For each={AGORA.trustPillars}>
-              {(pillar) => (
-                <article class="studio-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+              {(pillar, idx) => (
+                <article class="studio-card studio-card-interactive rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
                   <div>
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="text-xs font-mono text-[var(--accent-text)]">{pillar.tag}</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                      <span
+                        class={[
+                          "glass-pill !py-0.5 !px-2.5 !text-[11px] font-mono",
+                          TRUST_PILL_CLASSES[idx() % TRUST_PILL_CLASSES.length],
+                        ]}
+                      >
                         {pillar.metric}
                       </span>
                     </div>
@@ -197,7 +235,7 @@ export const AgoraPage: Component = () => {
       </section>
 
       {/* Interactive Technical Architecture Blueprint & Summary Layers */}
-      <section class="py-10 px-5">
+      <section class="py-10 px-5 reveal-on-scroll">
         <div class="max-w-5xl mx-auto space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -212,7 +250,7 @@ export const AgoraPage: Component = () => {
               href={AGORA.askAiUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold studio-card studio-card-interactive text-[var(--text-primary)] no-underline"
+              class="btn-glass inline-flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Book via ChatGPT, Claude &amp; Gemini (Ask AI &amp; MCP)</span>
               <ExternalLinkIcon class="w-4 h-4 text-[var(--accent-text)] shrink-0" />
@@ -261,7 +299,7 @@ export const AgoraPage: Component = () => {
       />
 
       {/* Why it matters for consultancy clients */}
-      <section class="py-8 px-5 pb-16">
+      <section class="py-8 px-5 pb-16 reveal-on-scroll">
         <div class="max-w-5xl mx-auto studio-card-accent rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
             <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] m-0">
@@ -286,14 +324,14 @@ export const AgoraPage: Component = () => {
           <div class="pt-2 flex flex-wrap gap-3">
             <a
               href="/contact"
-              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+              class="btn-primary inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Engage Us on Your Platform</span>
               <ArrowRightIcon class="w-4 h-4" />
             </a>
             <a
               href="/work"
-              class="inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-xl text-sm font-semibold studio-surface-subtle text-[var(--text-primary)] hover:border-[var(--border-accent)] transition-colors no-underline"
+              class="btn-glass inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-semibold no-underline"
             >
               <span>Explore Client Case Studies</span>
             </a>

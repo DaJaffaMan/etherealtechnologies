@@ -1,4 +1,4 @@
-import { For, onSettled, type Component } from "solid-js";
+import { createSignal, For, onSettled, type Component } from "solid-js";
 import { isServer } from "@solidjs/web";
 import { NAV_LINKS, SITE } from "../data/site";
 import { MenuIcon, EtherealMark } from "./Icons";
@@ -13,6 +13,7 @@ function isMenuOpen(menuEl: HTMLUListElement): boolean {
 }
 
 export const SiteHeader: Component = () => {
+  const [menuExpanded, setMenuExpanded] = createSignal(false);
   let headerEl: HTMLElement | undefined;
   let innerEl: HTMLDivElement | undefined;
   let menuEl: HTMLUListElement | undefined;
@@ -48,6 +49,18 @@ export const SiteHeader: Component = () => {
     let lastCollapsedWidth = 0;
     let rafId = 0;
 
+    const handleMenuToggle = (event: Event) => {
+      const newState =
+        "newState" in event ? (event as { readonly newState?: string }).newState : undefined;
+      if (newState === "open") {
+        setMenuExpanded(true);
+      } else if (newState === "closed") {
+        setMenuExpanded(false);
+      } else {
+        setMenuExpanded(isMenuOpen(menu));
+      }
+    };
+
     const updateLayout = () => {
       const currentlyWide = header.classList.contains("is-wide");
       const currentWidth = header.getBoundingClientRect().width;
@@ -68,6 +81,7 @@ export const SiteHeader: Component = () => {
 
       if (fits) {
         menu.removeAttribute("popover");
+        setMenuExpanded(false);
       } else {
         header.classList.remove("is-wide");
         menu.setAttribute("popover", "auto");
@@ -79,6 +93,7 @@ export const SiteHeader: Component = () => {
             // Ignore if showPopover cannot open immediately
           }
         }
+        setMenuExpanded(isMenuOpen(menu));
       }
 
       cancelAnimationFrame(rafId);
@@ -87,6 +102,7 @@ export const SiteHeader: Component = () => {
       });
     };
 
+    menu.addEventListener("toggle", handleMenuToggle);
     updateLayout();
 
     const observer =
@@ -96,37 +112,41 @@ export const SiteHeader: Component = () => {
 
     return () => {
       cancelAnimationFrame(rafId);
+      menu.removeEventListener("toggle", handleMenuToggle);
       observer?.disconnect();
     };
   });
 
   return (
     <header ref={(el) => (headerEl = el)} class="site-header">
-      <div ref={(el) => (innerEl = el)} class="header-inner max-w-6xl mx-auto px-5">
+      <div ref={(el) => (innerEl = el)} class="header-inner">
         <a
           href="/"
-          class="flex items-center gap-3 text-left no-underline shrink-0"
+          class="flex items-center gap-2.5 text-left no-underline shrink-0"
           aria-label={`${SITE.name} — Home`}
         >
-          <EtherealMark class="w-9 h-9 shrink-0" />
+          <span class="brand-mark-shell shrink-0">
+            <EtherealMark class="w-7 h-7" />
+          </span>
           <span class="flex flex-col">
             <span class="font-bold text-sm tracking-tight leading-none text-[var(--text-primary)] font-[var(--font-display)]">
               ETHEREAL
             </span>
-            <span class="text-[11px] font-semibold uppercase tracking-widest mt-0.5 text-[var(--accent-text)]">
+            <span class="text-[10px] font-semibold uppercase tracking-widest mt-0.5 text-[var(--accent-text)]">
               Technologies
             </span>
           </span>
         </a>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-2.5">
           <nav class="site-nav" aria-label="Primary">
             <button
-              class="menu-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-primary)] hover:border-[var(--border-accent)] cursor-pointer"
+              class="menu-button btn-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
               type="button"
               popovertarget="site-menu"
               popovertargetaction="toggle"
               aria-controls="site-menu"
+              aria-expanded={menuExpanded() ? "true" : "false"}
             >
               <MenuIcon class="w-4 h-4" />
               <span>Menu</span>
@@ -146,7 +166,7 @@ export const SiteHeader: Component = () => {
                 <a
                   href="/contact"
                   onClick={closeMenuIfCollapsed}
-                  class="nav-cta inline-flex w-full items-center justify-center px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] transition-colors no-underline"
+                  class="nav-cta btn-primary inline-flex w-full items-center justify-center px-4 py-1.5 rounded-full text-sm font-semibold no-underline"
                 >
                   Start a Project
                 </a>

@@ -12,7 +12,8 @@ const Document: ParentComponent = (props) => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="light dark" />
         <script>{FOUC_SCRIPT}</script>
-        <meta name="theme-color" content="#0b1120" />
+        <meta name="theme-color" content="#050a14" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#eef4fa" media="(prefers-color-scheme: light)" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
