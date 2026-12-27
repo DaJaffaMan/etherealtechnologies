@@ -22,7 +22,7 @@ export const HOME_FAQS: readonly FaqItem[] = [
   {
     question: "How do your in-house products (Agora & Benchfolio) relate to consultancy work?",
     answer:
-      "Building our own products keeps our architectural advice grounded in real production trade-offs across payments, cloud costs, and security. Agora (live two-sided UK cleaning marketplace) showcases Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect, while Benchfolio runs as a lean, self-serve serverless SaaS on Firebase App Hosting and Cloud Run with UK data residency (europe-west2) and automated GDPR workflows. Consultancy engagements are always scheduled first with ring-fenced sprint capacity — neither product competes with active client delivery hours.",
+      "Building our own products keeps our architectural advice grounded in real production trade-offs across payments, cloud costs, and security. Agora (live two-sided UK cleaning marketplace) showcases Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect, while Benchfolio runs as a lean, self-serve serverless SaaS on Firebase App Hosting and Cloud Run with UK data residency (europe-west2) and automated GDPR workflows. Consultancy engagements are always scheduled first with ring-fenced sprint capacity, so neither product competes with active client delivery hours.",
   },
   {
     question: "Can you rescue an external agency MVP or bridge technical leadership in-house?",

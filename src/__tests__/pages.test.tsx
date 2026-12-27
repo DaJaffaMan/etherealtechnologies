@@ -6,6 +6,7 @@ import { SiteLayout } from "../components/SiteLayout";
 import { AGORA } from "../data/agora";
 import { BENCHFOLIO } from "../data/benchfolio";
 import { AGORA_FAQS, HOME_FAQS } from "../data/faqs";
+import { ENGAGEMENT_MODELS, SERVICE_PILLARS } from "../data/services";
 import {
   buildAboutGraph,
   buildAgoraGraph,
@@ -16,7 +17,7 @@ import {
   SITE,
 } from "../data/site";
 import { createAppRouter } from "../router";
-import { TRACK_RECORD } from "../data/work";
+import { CASE_STUDIES, TRACK_RECORD } from "../data/work";
 
 describe("Ethereal Technologies pages & routing", () => {
   let dispose: (() => void) | undefined;
@@ -82,7 +83,7 @@ describe("Ethereal Technologies pages & routing", () => {
   it("renders AgoraPage with 3 theme-aware app screens, trust pillars, and interactive blueprint", () => {
     const host = mountRoute("/agora");
 
-    expect(host.querySelector("h1")?.textContent).toContain("Agora — Built & operated in-house");
+    expect(host.querySelector("h1")?.textContent).toContain("Agora - Built & operated in-house");
     const links = Array.from(host.querySelectorAll("a"));
     const websiteLink = links.find((a) => a.getAttribute("href") === AGORA.websiteUrl);
     const playLink = links.find((a) => a.getAttribute("href") === AGORA.playStoreUrl);
@@ -431,6 +432,43 @@ describe("Ethereal Technologies pages & routing", () => {
         expect(rel).not.toMatch(/\b(nofollow|ugc|sponsored)\b/i);
         expect(disallowedAnchorTexts.has(text.toLowerCase())).toBe(false);
       }
+
+      unmountRoute();
+      document.body.innerHTML = "";
+    }
+  });
+
+  it("contains zero em-dashes across rendered routes, data exports, and JSON-LD graphs", () => {
+    const dataCorpus = JSON.stringify({
+      SITE,
+      AGORA,
+      BENCHFOLIO,
+      HOME_FAQS,
+      AGORA_FAQS,
+      SERVICE_PILLARS,
+      ENGAGEMENT_MODELS,
+      CASE_STUDIES,
+      TRACK_RECORD,
+      homeGraph: buildHomeGraph(HOME_FAQS),
+      agoraGraph: buildAgoraGraph(AGORA_FAQS),
+      workGraph: buildWorkGraph(),
+      aboutGraph: buildAboutGraph(),
+      contactGraph: buildContactGraph(),
+    });
+    expect(dataCorpus).not.toContain("\u2014");
+
+    for (const routePath of ["/", "/agora", "/work", "/about", "/contact"]) {
+      const routeHost = document.createElement("div");
+      document.body.appendChild(routeHost);
+      const Router = createAppRouter(memoryHistory(routePath));
+      const unmountRoute = render(
+        () => <Router>{(props) => <SiteLayout>{props.children}</SiteLayout>}</Router>,
+        routeHost
+      );
+      flush();
+
+      expect(routeHost.innerHTML).not.toContain("\u2014");
+      expect(routeHost.innerHTML).not.toMatch(/&mdash;|&#8212;/i);
 
       unmountRoute();
       document.body.innerHTML = "";

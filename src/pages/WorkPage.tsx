@@ -102,7 +102,7 @@ export const WorkPage: Component = () => {
                         {study.sector} · {study.role}
                       </div>
                       <h2 class="text-lg sm:text-xl font-bold mt-1 text-[var(--text-primary)]">
-                        {study.client} — {study.headline}
+                        {study.client} - {study.headline}
                       </h2>
                     </div>
                     <span class="text-xs font-mono px-2.5 py-1 rounded-md studio-surface-subtle text-[var(--text-secondary)]">
@@ -187,7 +187,7 @@ export const WorkPage: Component = () => {
                         {BENCHFOLIO.caseStudy.sector} · {BENCHFOLIO.caseStudy.role}
                       </div>
                       <h3 class="text-lg sm:text-xl font-bold mt-0.5 text-[var(--text-primary)] m-0">
-                        {BENCHFOLIO.name} — {BENCHFOLIO.caseStudy.headline}
+                        {BENCHFOLIO.name} - {BENCHFOLIO.caseStudy.headline}
                       </h3>
                     </div>
                   </div>

@@ -123,7 +123,7 @@ export const SiteHeader: Component = () => {
         <a
           href="/"
           class="flex items-center gap-2.5 text-left no-underline shrink-0"
-          aria-label={`${SITE.name} — Home`}
+          aria-label={`${SITE.name} - Home`}
         >
           <span class="brand-mark-shell shrink-0">
             <EtherealMark class="w-7 h-7" />

@@ -1,9 +1,9 @@
 # Ethereal Technologies
 
-> Principal-led UK B2B software consultancy and product studio founded by Jack Jefferies in Bristol, UK — specialising in cloud architecture, legacy system modernisation, and full-stack delivery, and the creators of [Agora Cleaning](https://agora.cleaning/).
+> Principal-led UK B2B software consultancy and product studio founded by Jack Jefferies in Bristol, UK, specialising in cloud architecture, legacy system modernisation, and full-stack delivery, and the creators of [Agora Cleaning](https://agora.cleaning/).
 
 - **Legal Entity**: Ethereal Technologies Ltd (Registered in England & Wales, Company No. 11274880, VAT Reg No. GB291330321)
-- **Location & Coverage**: Bristol, UK — serving B2B clients remotely across the UK & internationally (English, Japanese JLPT N3/N4)
+- **Location & Coverage**: Bristol, UK (serving B2B clients remotely across the UK & internationally; English, Japanese JLPT N3/N4)
 - **Principal**: Jack Jefferies (Founder & Principal Software Consultant; AWS Solutions Architect Associate, Google Cloud Certified Developer, Neo4j Graph Data Modelling)
 - **Commercial Terms**: Fixed-scope, sprint/quarterly, and milestone B2B engagements; custom rates scoped directly on inquiry
 

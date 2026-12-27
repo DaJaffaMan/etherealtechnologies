@@ -53,8 +53,8 @@ export const HomePage: Component = () => {
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl leading-[1.12] text-[var(--text-primary)]">
-            We architect <span class="text-gradient-pop">resilient systems</span> for ambitious teams
-            — and build our own products.
+            We architect <span class="text-gradient-pop">resilient systems</span> for ambitious
+            teams, and build our own products.
           </h1>
 
           <p class="mt-5 text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--text-secondary)]">
