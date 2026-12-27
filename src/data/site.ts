@@ -39,7 +39,7 @@ export const SITE: SiteConfig = {
   vatNumber: "GB291330321",
   tagline: "Principal-Led Software Consultancy & Product Studio",
   description:
-    "Principal-led UK software consultancy specialising in cloud architecture, legacy modernisation, and full-stack product delivery — and the studio behind Agora.",
+    "Principal-led UK software consultancy specialising in cloud architecture, legacy modernisation, and full-stack product delivery, and the studio behind Agora and Benchfolio.",
   baseUrl: "https://www.etherealtechnologies.co.uk",
   location: "Bristol, UK",
   region: "Bristol, UK · Remote UK & International",
@@ -53,7 +53,7 @@ export const SITE: SiteConfig = {
   companiesHouseUrl: "https://find-and-update.company-information.service.gov.uk/company/11274880",
   ogImage: "https://www.etherealtechnologies.co.uk/og-preview.jpg?v=5",
   ogImageAlt:
-    "Ethereal Technologies — Principal-Led Software Consultancy & Product Studio in Bristol, UK, creators of Agora",
+    "Ethereal Technologies - Principal-Led Software Consultancy & Product Studio in Bristol, UK, creators of Agora",
   copyrightYear: 2026,
 };
 
@@ -345,7 +345,7 @@ export function buildWorkGraph(): JsonLdDocument {
             position: index + 1,
             item: {
               "@type": "CreativeWork",
-              name: `${study.client} — ${study.headline}`,
+              name: `${study.client} - ${study.headline}`,
               description: study.summary,
               author: { "@id": SCHEMA_IDS.organization },
               keywords: study.stack.join(", "),

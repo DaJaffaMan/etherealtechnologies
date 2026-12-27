@@ -26,8 +26,8 @@ export const AgoraPage: Component = () => {
   return (
     <div class="page-enter">
       <SeoHead
-        title={`Agora Platform — Flagship Product | ${SITE.name}`}
-        description="Explore Agora, a two-sided UK home cleaning marketplace connecting households with independent local cleaners — built and operated in-house by Ethereal Technologies using Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect."
+        title={`Agora Platform - Flagship Product | ${SITE.name}`}
+        description="Explore Agora, a two-sided UK home cleaning marketplace connecting households with independent local cleaners, built and operated in-house by Ethereal Technologies using Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect."
         path="/agora"
         jsonLd={buildAgoraGraph(AGORA_FAQS)}
       />
@@ -66,7 +66,7 @@ export const AgoraPage: Component = () => {
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.12]">
-            Agora — Built &amp; operated in-house
+            Agora - Built &amp; operated in-house
           </h1>
 
           <p class="mt-4 text-base sm:text-lg max-w-2xl leading-relaxed text-[var(--text-secondary)]">

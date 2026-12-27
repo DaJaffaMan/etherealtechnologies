@@ -80,10 +80,10 @@ export interface AgoraData {
 export const AGORA: AgoraData = {
   name: "Agora",
   tagline: "Flagship Product · Built & Operated by Ethereal Technologies",
-  headline: "Agora — A two-sided cleaning marketplace engineered from the ground up",
+  headline: "Agora - A two-sided cleaning marketplace engineered from the ground up",
   lead: "Agora is a live production platform connecting UK households with independent local cleaners across web and Google Play. Conceived, architected, and operated in-house by Ethereal Technologies, every booking is Protected with Stripe & 48h Spotless Guarantee (payments pre-authorised and held by Stripe Payments (UK) Ltd, FCA FRN: 900461), backed by room-by-room photo proof, £0 customer booking fees, and £0 per-lead fees for independent, self-employed cleaners.",
   spotlightSummary:
-    "We don't just advise on software architecture — we ship and operate our own. Agora is live on web and Google Play with independent local cleaners onboarded, Protected with Stripe & 48h Spotless Guarantee, £0 customer booking fees, Neo4j graph matching, and multi-party Stripe Connect payouts.",
+    "We don't just advise on software architecture. We ship and operate our own. Agora is live on web and Google Play with independent local cleaners onboarded, Protected with Stripe & 48h Spotless Guarantee, £0 customer booking fees, Neo4j graph matching, and multi-party Stripe Connect payouts.",
   websiteUrl: "https://agora.cleaning/",
   searchUrl: "https://search.agora.cleaning/",
   howItWorksUrl: "https://agora.cleaning/how-it-works/",
@@ -194,7 +194,7 @@ export const AGORA: AgoraData = {
       title: "£0 Per-Lead Fees · Flat 10% Commission",
       metric: "~88% Net Take-Home",
       description:
-        "Independent, self-employed cleaners keep 100% of tips and pay £0 pay-to-bid lead charges — taking home ~88% instead of losing 30–45% to traditional intermediary mark-ups.",
+        "Independent, self-employed cleaners keep 100% of tips and pay £0 pay-to-bid lead charges, taking home ~88% instead of losing 30–45% to traditional intermediary mark-ups.",
       link: {
         href: "https://agora.cleaning/become-a-cleaner/",
         label: "Become an Independent Cleaner",
@@ -292,7 +292,7 @@ export const AGORA: AgoraData = {
       layer: "CLOUD INFRASTRUCTURE",
       role: "Repeatable IaC & Cloud Run",
       summary:
-        "Entire cloud topology — Cloud Run containers, DNS, secrets, IAM boundaries, and storage buckets — codified in Terraform across environments.",
+        "Entire cloud topology (Cloud Run containers, DNS, secrets, IAM boundaries, and storage buckets) codified in Terraform across environments.",
       decisions: [
         "Environment parity between dev.agora and production via modular Terraform states",
         "Least-privilege GCP service accounts and automated secret injection",
@@ -333,6 +333,6 @@ export const AGORA: AgoraData = {
   whyItMattersPoints: [
     "Proven zero-to-one execution across mobile, API, graph data, and cloud IaC",
     "First-hand accountability for reliability, security boundaries, and Stripe Connect payment compliance",
-    "Pragmatic prioritisation — engineering decisions tied directly to business outcomes",
+    "Pragmatic prioritisation: engineering decisions tied directly to business outcomes",
   ],
 };

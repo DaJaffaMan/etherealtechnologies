@@ -38,9 +38,9 @@ export const BENCHFOLIO: BenchfolioData = {
   statusBadge: "Live SaaS · UK Data Residency (europe-west2)",
   websiteUrl: "https://benchfolio.studio/",
   llmsUrl: "https://benchfolio.studio/llms.txt",
-  headline: "Benchfolio — Zero-login client portals & tamper-evident scope approvals",
+  headline: "Benchfolio - Zero-login client portals & tamper-evident scope approvals",
   summary:
-    "A self-serve SaaS platform for UK bespoke workshops that replaces buried WhatsApp threads with private build dossiers. Engineered on serverless Firebase App Hosting and Cloud Run with strict zero-client-SDK SSR boundaries, AES-256-GCM magic links, and SHA-256 change-order audit trails — proving lean, low-ops B2B SaaS delivery.",
+    "A self-serve SaaS platform for UK bespoke workshops that replaces buried WhatsApp threads with private build dossiers. Engineered on serverless Firebase App Hosting and Cloud Run with strict zero-client-SDK SSR boundaries, AES-256-GCM magic links, and SHA-256 change-order audit trails, proving lean, low-ops B2B SaaS delivery.",
   highlights: [
     { label: "SSR Boundary", value: "Zero Client SDK" },
     { label: "Audit Integrity", value: "SHA-256 Signed" },

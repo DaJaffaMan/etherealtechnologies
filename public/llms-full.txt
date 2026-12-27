@@ -1,8 +1,8 @@
-# Ethereal Technologies — Complete Studio & Engineering Reference
+# Ethereal Technologies - Complete Studio & Engineering Reference
 
 Canonical URL: https://www.etherealtechnologies.co.uk/
 Legal Entity: Ethereal Technologies Ltd (Registered in England & Wales · UK Company No. 11274880 · VAT Reg No. GB291330321 · https://find-and-update.company-information.service.gov.uk/company/11274880)
-Base & Coverage: Bristol, United Kingdom — Remote UK & International B2B Software Consultancy
+Base & Coverage: Bristol, United Kingdom (Remote UK & International B2B Software Consultancy)
 Founder & Principal Consultant: Jack Jefferies (https://www.etherealtechnologies.co.uk/about)
 Contact: jack@etherealtechnologies.co.uk · +44 7506 479 737 · https://github.com/DaJaffaMan · https://www.linkedin.com/in/jack-jefferies
 Languages: English (Native Proficiency), Japanese (Intermediate · JLPT N3/N4 Level)
@@ -11,7 +11,7 @@ Languages: English (Native Proficiency), Japanese (Intermediate · JLPT N3/N4 Le
 
 ## 1. Positioning & Operating Philosophy
 
-Ethereal Technologies is a principal-led software consultancy and product studio. Clients work directly with the principal engineer designing cloud topologies, auditing legacy protocols, mentoring engineers, and shipping production releases — without account management intermediaries. Alongside B2B client engagements, Ethereal Technologies designs, engineers, and operates [Agora Cleaning](https://agora.cleaning/), a live two-sided UK home cleaning marketplace platform.
+Ethereal Technologies is a principal-led software consultancy and product studio. Clients work directly with the principal engineer designing cloud topologies, auditing legacy protocols, mentoring engineers, and shipping production releases, without account management intermediaries. Alongside B2B client engagements, Ethereal Technologies designs, engineers, and operates [Agora Cleaning](https://agora.cleaning/), a live two-sided UK home cleaning marketplace platform.
 
 - **Current Availability**: Available for select Q1/Q2 engagements (architecture audits, embedded principal delivery & zero-to-one platform builds).
 - **Commercial Approach**: Scoped directly per engagement (fixed-scope audits, sprint/quarterly embedded leadership, or milestone product builds); hourly/day rates are discussed privately on inquiry.
@@ -21,19 +21,19 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 ## 2. Consultancy Service Pillars & Engagement Models
 
 ### Service Pillars
-1. **01 / CLOUD & PLATFORM — Cloud & IaC Architecture**
+1. **01 / CLOUD & PLATFORM: Cloud & IaC Architecture**
    - Production AWS & GCP infrastructure codified with Terraform and Pulumi.
    - Repeatable multi-environment Terraform & Pulumi estates; event-driven queues, serverless pipelines & edge caching; federated GraphQL supergraphs & API gateway consolidation.
    - Core technologies: AWS, GCP, Terraform, Pulumi, GraphQL, Docker.
-2. **02 / PRODUCT DELIVERY — Full-Stack & Mobile Apps**
+2. **02 / PRODUCT DELIVERY: Full-Stack & Mobile Apps**
    - Zero-to-one web and cross-platform mobile applications engineered in TypeScript, SolidJS/React, Flutter, and NestJS with strict end-to-end typing.
    - Cross-platform Flutter mobile releases & responsive SSR/SSG web apps; typed backend APIs (NestJS, Fastify, Spring Boot) & multi-party Stripe flows; unified Tailwind design systems built for multi-brand theming.
    - Core technologies: TypeScript, SolidJS, React, Flutter, NestJS, Stripe.
-3. **03 / MODERNISATION — Legacy & Data Systems**
+3. **03 / MODERNISATION: Legacy & Data Systems**
    - De-risking undocumented monoliths and roadside/embedded hardware protocols alongside OLTP-to-OLAP analytics and Neo4j graph modelling.
    - Incremental monolith dismantling (PHP, Java 6 WAR -> Java 21 Spring Boot); OLTP query isolation & star-schema OLAP analytics migrations; Neo4j, PostgreSQL, and isolated test harnesses.
    - Core technologies: Java 21, PostgreSQL, Neo4j, OLAP, Spring Boot, Angular.
-4. **04 / LEADERSHIP — Technical Leadership**
+4. **04 / LEADERSHIP: Technical Leadership**
    - Interim tech leadership to bridge external consultancy handovers in-house, raise engineering standards, and accelerate developer onboarding.
    - Interim Tech Lead & mentoring; consultancy-to-in-house transition & handover governance; reproducible local environments cutting onboarding from days to hours.
    - Core technologies: Architecture Review, CI/CD, Mentoring, GDS Compliance, Product Delivery.
@@ -41,7 +41,7 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 ### Engagement Models
 - **01 · Architecture & Modernisation Audit** (`1–2 Weeks · Fixed Scope`): Rapid technical due diligence, legacy monolith de-risking, or cloud/database bottleneck diagnosis with an actionable execution roadmap.
 - **02 · Embedded Principal Delivery** (`Sprint / Quarterly`): Senior hands-on engineering and interim technical leadership embedded directly alongside your team to ship critical milestones or transition agency builds in-house.
-- **03 · Zero-to-One Product & Platform Build** (`Milestone / Retainer`): End-to-end engineering of greenfield web, mobile, and marketplace platforms — from schema and cloud IaC to production app store release.
+- **03 · Zero-to-One Product & Platform Build** (`Milestone / Retainer`): End-to-end engineering of greenfield web, mobile, and marketplace platforms, from schema and cloud IaC to production app store release.
 
 ---
 
@@ -85,14 +85,14 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 - **Superdry (Global E-Commerce · May 2020 – Jan 2021)**: Fullstack Engineer. Co-led dismantling of a PHP storefront monolith into TypeScript AWS Lambda microservices, DynamoDB & ElastiCache catalogues, and S3/CDN edge caching (`PHP -> Lambda` | `Edge + CDN` | `Automated` cloud warehousing).
 
 ### Earlier Engineering Track Record (2013–2023) & Studio Builds
-- **Benchfolio — Ethereal Technologies (2026 – Present)**: Creator & Principal Architect — Self-serve serverless SaaS delivering zero-login client build portals, UK workshop showrooms, and SHA-256 change-order audit trails with UK data residency (`europe-west2`).
-- **Pynea (Jul 2023 – Oct 2023)**: Cloud Platform Consultant — Dockerised GraphQL architecture, Pulumi + GitLab CI/CD, event-driven AWS FIFO media pipelines.
-- **BJSS — Public Sector Consolidation (Nov 2019 – Apr 2020)**: Fullstack Engineer — GDS-compliant platform consolidating UK local council funding systems (TypeScript, React, GraphQL).
-- **BJSS — Child & Adult Protection (Aug 2018 – Oct 2019)**: Fullstack Engineer — High-security safeguarding microservice migration with BDD, TypeScript, React, Java, and AWS.
-- **Citadel Computing Services (Apr 2018 – Jul 2018)**: Fullstack Engineer — Streamlined Java/Spring & MySQL health insurance quote workflows.
-- **GameBench (Apr 2017 – Mar 2018)**: Fullstack Engineer — MySQL-to-Elasticsearch analytics migration & high-throughput telemetry microservices with JWT RBAC.
-- **Northrop Grumman (Apr 2016 – Apr 2017)**: Software Engineer — Defence R&D microservices evaluating Kafka, RabbitMQ, SQS, Redis, Kubernetes & Neo4j clusters.
-- **Nominet (Aug 2013 – Apr 2016)**: Apprentice Software Engineer — Java & BI DNS utilisation dashboards and SQL warehousing supporting ISO27001 accreditation.
+- **Benchfolio - Ethereal Technologies (2026 – Present)**: Creator & Principal Architect. Self-serve serverless SaaS delivering zero-login client build portals, UK workshop showrooms, and SHA-256 change-order audit trails with UK data residency (`europe-west2`).
+- **Pynea (Jul 2023 – Oct 2023)**: Cloud Platform Consultant. Dockerised GraphQL architecture, Pulumi + GitLab CI/CD, event-driven AWS FIFO media pipelines.
+- **BJSS (Public Sector Consolidation, Nov 2019 – Apr 2020)**: Fullstack Engineer. GDS-compliant platform consolidating UK local council funding systems (TypeScript, React, GraphQL).
+- **BJSS (Child & Adult Protection, Aug 2018 – Oct 2019)**: Fullstack Engineer. High-security safeguarding microservice migration with BDD, TypeScript, React, Java, and AWS.
+- **Citadel Computing Services (Apr 2018 – Jul 2018)**: Fullstack Engineer. Streamlined Java/Spring & MySQL health insurance quote workflows.
+- **GameBench (Apr 2017 – Mar 2018)**: Fullstack Engineer. MySQL-to-Elasticsearch analytics migration & high-throughput telemetry microservices with JWT RBAC.
+- **Northrop Grumman (Apr 2016 – Apr 2017)**: Software Engineer. Defence R&D microservices evaluating Kafka, RabbitMQ, SQS, Redis, Kubernetes & Neo4j clusters.
+- **Nominet (Aug 2013 – Apr 2016)**: Apprentice Software Engineer. Java & BI DNS utilisation dashboards and SQL warehousing supporting ISO27001 accreditation.
 
 ### Certifications
 - AWS Solutions Architect Associate (Amazon Web Services, July 2020)
@@ -111,7 +111,7 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 - **What core technologies and cloud stacks do you specialise in?**
   Core production expertise spans TypeScript, SolidJS, React/Next.js, Flutter, NestJS/Fastify, Java 21 Spring Boot, GraphQL federated supergraphs, PostgreSQL (OLTP & OLAP star schemas), Neo4j graph modelling, Stripe Connect, and codified AWS and Google Cloud estates using Terraform and Pulumi.
 - **How do your in-house products (Agora & Benchfolio) relate to consultancy work?**
-  Building our own products keeps our architectural advice grounded in real production trade-offs across payments, cloud costs, and security. Agora (live two-sided UK cleaning marketplace) showcases Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect, while Benchfolio runs as a lean, self-serve serverless SaaS on Firebase App Hosting and Cloud Run with UK data residency (europe-west2) and automated GDPR workflows. Consultancy engagements are always scheduled first with ring-fenced sprint capacity — neither product competes with active client delivery hours.
+  Building our own products keeps our architectural advice grounded in real production trade-offs across payments, cloud costs, and security. Agora (live two-sided UK cleaning marketplace) showcases Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect, while Benchfolio runs as a lean, self-serve serverless SaaS on Firebase App Hosting and Cloud Run with UK data residency (europe-west2) and automated GDPR workflows. Consultancy engagements are always scheduled first with ring-fenced sprint capacity, so neither product competes with active client delivery hours.
 - **Can you rescue an external agency MVP or bridge technical leadership in-house?**
   Yes. At Sero, Jack Jefferies served as Lead Engineer and Interim Team Manager for 18 months to transition an external agency MVP onto an autonomous in-house federated GCP supergraph. Similar audits and handovers have cut developer onboarding from days to hours at Homelink and de-risked undocumented monoliths at Costain and Superdry.
 

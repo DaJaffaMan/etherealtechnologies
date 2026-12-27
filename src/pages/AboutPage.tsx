@@ -13,7 +13,7 @@ interface StudioPrinciple {
 const PRINCIPLES: readonly StudioPrinciple[] = [
   {
     title: "Direct Principal Execution",
-    body: "You work directly with the engineer designing your cloud topology, reviewing pull requests, and shipping production releases — never handed down through account layers.",
+    body: "You work directly with the engineer designing your cloud topology, reviewing pull requests, and shipping production releases, never handed down through account layers.",
   },
   {
     title: "Built for Long-Term Ownership",
@@ -30,7 +30,7 @@ export const AboutPage: Component = () => {
     <div class="page-enter">
       <SeoHead
         title={`About & Principal Profile | ${SITE.name}`}
-        description="Meet Jack Jefferies, founder of Ethereal Technologies — a Bristol-based principal software consultancy and product studio."
+        description="Meet Jack Jefferies, founder of Ethereal Technologies, a Bristol-based principal software consultancy and product studio."
         path="/about"
         jsonLd={buildAboutGraph()}
       />
@@ -54,13 +54,13 @@ export const AboutPage: Component = () => {
                 Founded in Bristol by{" "}
                 <strong class="font-semibold text-[var(--text-primary)]">{SITE.founder}</strong>,{" "}
                 {SITE.name} partners with technology leaders, scale-ups, and enterprise teams on
-                high-impact software architecture and delivery — without traditional consultancy
+                high-impact software architecture and delivery, without traditional consultancy
                 overhead.
               </p>
               <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
                 With over a decade across TypeScript, Java, Flutter, GraphQL supergraphs, RDBMS/OLAP
                 warehousing, Neo4j graph databases, and multi-cloud Terraform estates (AWS &amp; GCP),
-                we combine client consultancy with building in-house software — including{" "}
+                we combine client consultancy with building in-house software, including{" "}
                 <a href="/agora" class="text-[var(--accent-text)] font-medium hover:underline">
                   Agora
                 </a>

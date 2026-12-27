@@ -117,7 +117,7 @@ export const ENGAGEMENT_MODELS: readonly EngagementModel[] = [
     title: "Zero-to-One Product & Platform Build",
     cadence: "Milestone / Retainer",
     summary:
-      "End-to-end engineering of greenfield web, mobile, and marketplace platforms — from schema and cloud IaC to production app store release.",
+      "End-to-end engineering of greenfield web, mobile, and marketplace platforms, from schema and cloud IaC to production app store release.",
     deliverables: [
       "Greenfield Flutter, TypeScript / Solid / React & API stack",
       "Multi-party Stripe payments, auth & graph/SQL data layers",

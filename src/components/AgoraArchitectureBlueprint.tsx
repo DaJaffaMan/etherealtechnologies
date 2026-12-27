@@ -117,7 +117,7 @@ export const AgoraArchitectureBlueprint: Component = () => {
               Selected Node · {activeNode().layer}
             </span>
             <h4 class="text-lg font-bold text-[var(--text-primary)] mt-2 m-0">
-              {activeNode().label} — {activeNode().role}
+              {activeNode().label} - {activeNode().role}
             </h4>
           </div>
           <div class="flex flex-wrap gap-1.5">
