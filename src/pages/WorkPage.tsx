@@ -1,8 +1,14 @@
-import { createMemo, createSignal, For, type Component } from "solid-js";
+import { createMemo, createSignal, For, Show, type Component } from "solid-js";
+import { BENCHFOLIO } from "../data/benchfolio";
 import type { ServiceDomainId } from "../data/services";
 import { buildWorkGraph, SITE } from "../data/site";
 import { CASE_STUDIES, TRACK_RECORD } from "../data/work";
-import { ArrowRightIcon, ChevronDownIcon } from "../components/Icons";
+import {
+  ArrowRightIcon,
+  BenchfolioMark,
+  ChevronDownIcon,
+  ExternalLinkIcon,
+} from "../components/Icons";
 import { SeoHead } from "../components/SeoHead";
 
 type FilterOption = "all" | ServiceDomainId;
@@ -28,6 +34,11 @@ export const WorkPage: Component = () => {
     const filter = activeFilter();
     if (filter === "all") return CASE_STUDIES;
     return CASE_STUDIES.filter((study) => study.domains.includes(filter));
+  });
+
+  const showBenchfolioBuild = createMemo(() => {
+    const filter = activeFilter();
+    return filter === "all" || BENCHFOLIO.caseStudy.domains.includes(filter);
   });
 
   return (
@@ -81,7 +92,7 @@ export const WorkPage: Component = () => {
           </div>
 
           {/* Curated Case Studies */}
-          <div class="mt-8 space-y-5">
+          <div class="mt-8 space-y-5" data-client-case-studies="">
             <For each={filteredStudies()}>
               {(study) => (
                 <article class="studio-card studio-card-interactive rounded-2xl p-6 sm:p-7">
@@ -148,6 +159,104 @@ export const WorkPage: Component = () => {
             </For>
           </div>
 
+          {/* In-House Studio Engineering Build */}
+          <Show when={showBenchfolioBuild()}>
+            <section
+              aria-labelledby="studio-builds-heading"
+              class="mt-10 pt-8 border-t border-[var(--border-hairline)]"
+              data-studio-build="benchfolio"
+            >
+              <div class="mb-4">
+                <p class="text-xs font-mono uppercase tracking-widest text-[var(--accent-secondary-text)] m-0">
+                  In-House Studio Engineering Build
+                </p>
+                <h2
+                  id="studio-builds-heading"
+                  class="text-xl sm:text-2xl font-bold mt-1 text-[var(--text-primary)] m-0"
+                >
+                  Architecture Case Study: {BENCHFOLIO.name}
+                </h2>
+              </div>
+
+              <article class="studio-card studio-card-interactive rounded-2xl p-6 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <BenchfolioMark class="w-10 h-10 rounded-xl shrink-0" />
+                    <div>
+                      <div class="text-xs font-mono text-[var(--accent-secondary-text)] uppercase">
+                        {BENCHFOLIO.caseStudy.sector} · {BENCHFOLIO.caseStudy.role}
+                      </div>
+                      <h3 class="text-lg sm:text-xl font-bold mt-0.5 text-[var(--text-primary)] m-0">
+                        {BENCHFOLIO.name} — {BENCHFOLIO.caseStudy.headline}
+                      </h3>
+                    </div>
+                  </div>
+                  <span class="glass-pill glass-pill-sky font-mono">
+                    <span class="status-dot-sky" aria-hidden="true" />
+                    <span>Studio Product · Live</span>
+                  </span>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <For each={BENCHFOLIO.caseStudy.metrics}>
+                    {(metric) => (
+                      <div class="px-3.5 py-2.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--border-accent)] flex items-baseline justify-between gap-2 sm:block">
+                        <div class="text-sm sm:text-base font-extrabold font-mono text-[var(--accent-text)]">
+                          {metric.value}
+                        </div>
+                        <div class="text-xs text-[var(--text-secondary)] sm:mt-0.5">
+                          {metric.label}
+                        </div>
+                      </div>
+                    )}
+                  </For>
+                </div>
+
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                  <div class="studio-surface-subtle rounded-xl p-4">
+                    <div class="font-semibold text-[var(--text-primary)] mb-1">Challenge</div>
+                    <p class="m-0 leading-relaxed text-[var(--text-secondary)]">
+                      {BENCHFOLIO.caseStudy.challenge}
+                    </p>
+                  </div>
+                  <div class="studio-surface-subtle rounded-xl p-4">
+                    <div class="font-semibold text-[var(--text-primary)] mb-1">Execution</div>
+                    <p class="m-0 leading-relaxed text-[var(--text-secondary)]">
+                      {BENCHFOLIO.caseStudy.solution}
+                    </p>
+                  </div>
+                  <div class="studio-surface-subtle rounded-xl p-4">
+                    <div class="font-semibold text-[var(--text-primary)] mb-1">Outcome</div>
+                    <p class="m-0 leading-relaxed text-[var(--text-secondary)]">
+                      {BENCHFOLIO.caseStudy.impact}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap gap-1.5">
+                    <For each={BENCHFOLIO.caseStudy.stack}>
+                      {(tech) => (
+                        <span class="px-2.5 py-0.5 rounded text-xs font-mono studio-surface-subtle text-[var(--text-secondary)]">
+                          {tech}
+                        </span>
+                      )}
+                    </For>
+                  </div>
+                  <a
+                    href={BENCHFOLIO.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-glass inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs font-semibold no-underline shrink-0"
+                  >
+                    <span>Explore Benchfolio</span>
+                    <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0 text-[var(--accent-text)]" />
+                  </a>
+                </div>
+              </article>
+            </section>
+          </Show>
+
           {/* Expandable Full Track Record */}
           <div class="mt-10 studio-card rounded-2xl p-5 sm:p-6 reveal-on-scroll">
             <button
@@ -162,8 +271,8 @@ export const WorkPage: Component = () => {
                   Full Engineering Track Record (2013 – Present · {TRACK_RECORD.length} Engagements)
                 </span>
                 <span class="block text-xs text-[var(--text-secondary)] mt-0.5">
-                  Chronological history including Agora, Pynea, BJSS, GameBench, Northrop Grumman
-                  &amp; Nominet
+                  Chronological history including Agora, Benchfolio, Pynea, BJSS, GameBench,
+                  Northrop Grumman &amp; Nominet
                 </span>
               </div>
               <span class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent-text)] shrink-0">

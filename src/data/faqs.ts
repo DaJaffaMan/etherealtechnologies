@@ -20,9 +20,9 @@ export const HOME_FAQS: readonly FaqItem[] = [
       "Core production expertise spans TypeScript, SolidJS, React/Next.js, Flutter, NestJS/Fastify, Java 21 Spring Boot, GraphQL federated supergraphs, PostgreSQL (OLTP & OLAP star schemas), Neo4j graph modelling, Stripe Connect, and codified AWS and Google Cloud estates using Terraform and Pulumi.",
   },
   {
-    question: "What is the relationship between Ethereal Technologies and Agora?",
+    question: "How do your in-house products (Agora & Benchfolio) relate to consultancy work?",
     answer:
-      "Agora is Ethereal Technologies' flagship production product — a two-sided UK home cleaning marketplace connecting households with independent local cleaners on web and Google Play. Designing, shipping, and operating Agora in-house proves our full-stack, fintech, and GCP Terraform engineering in a live production environment.",
+      "Building our own products keeps our architectural advice grounded in real production trade-offs across payments, cloud costs, and security. Agora (live two-sided UK cleaning marketplace) showcases Flutter, NestJS, GraphQL, Neo4j, and Stripe Connect, while Benchfolio runs as a lean, self-serve serverless SaaS on Firebase App Hosting and Cloud Run with UK data residency (europe-west2) and automated GDPR workflows. Consultancy engagements are always scheduled first with ring-fenced sprint capacity — neither product competes with active client delivery hours.",
   },
   {
     question: "Can you rescue an external agency MVP or bridge technical leadership in-house?",

@@ -162,6 +162,21 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 
 export const TRACK_RECORD: readonly TrackRecordEntry[] = [
   {
+    company: "Benchfolio (Ethereal Technologies)",
+    role: "Creator & Principal Architect",
+    duration: "2026 – Present",
+    summary:
+      "Self-serve serverless SaaS delivering zero-login client build portals, UK workshop showrooms, and SHA-256 change-order audit trails with UK data residency (europe-west2).",
+    skills: [
+      "Next.js",
+      "TypeScript",
+      "Firebase App Hosting",
+      "Cloud Run",
+      "Firestore Rules",
+      "Stripe UK",
+    ],
+  },
+  {
     company: "Agora (Ethereal Technologies)",
     role: "Founder & Engineering Architect",
     duration: "Sep 2024 – Present",
