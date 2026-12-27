@@ -4,6 +4,7 @@ import { render } from "@solidjs/web";
 import { memoryHistory } from "@solidjs/router";
 import { SiteLayout } from "../components/SiteLayout";
 import { AGORA } from "../data/agora";
+import { BENCHFOLIO } from "../data/benchfolio";
 import { AGORA_FAQS, HOME_FAQS } from "../data/faqs";
 import {
   buildAboutGraph,
@@ -57,12 +58,22 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(host.querySelector('img[src="/agora-screens/light/cleaner-profile.webp"]')).not.toBeNull();
     expect(host.querySelector('img[src="/agora-screens/dark/cleaner-profile.webp"]')).not.toBeNull();
 
+    // Secondary Benchfolio studio product card
+    expect(host.textContent).toContain(BENCHFOLIO.eyebrow);
+    expect(host.textContent).toContain("Zero Client SDK");
+    expect(host.textContent).toContain("SHA-256 Signed");
+    expect(host.textContent).toContain("UK europe-west2");
+    expect(host.querySelector(`a[href="${BENCHFOLIO.websiteUrl}"]`)).not.toBeNull();
+
     // Home FAQs & footer corporate metadata
     const faqSummaries = Array.from(host.querySelectorAll("details.faq-item > summary"));
     expect(faqSummaries.length).toBe(HOME_FAQS.length);
     expect(host.textContent).toContain(HOME_FAQS[0]!.question);
+    expect(host.textContent).toContain("Agora & Benchfolio");
+    expect(host.textContent).toContain("ring-fenced sprint capacity");
     expect(host.querySelector("footer")?.textContent).toContain(SITE.companyNumber);
     expect(host.querySelector("footer")?.textContent).toContain(SITE.vatNumber);
+    expect(host.querySelector("footer")?.textContent).toContain("Benchfolio");
 
     const homeNav = host.querySelector('nav[aria-label="Primary"] a[href="/"]');
     expect(homeNav?.getAttribute("aria-current")).toBe("page");
@@ -117,10 +128,14 @@ describe("Ethereal Technologies pages & routing", () => {
     const host = mountRoute("/work");
 
     expect(host.querySelector("h1")?.textContent).toContain("Selected Client Engagements");
-    expect(host.querySelectorAll("article").length).toBe(5);
+    expect(host.querySelectorAll("[data-client-case-studies] article").length).toBe(5);
+    expect(host.querySelector('[data-studio-build="benchfolio"]')).not.toBeNull();
     expect(host.textContent).toContain("5 Months");
     expect(host.textContent).toContain("Days → Hours");
     expect(host.textContent).toContain("18 Months");
+    expect(host.textContent).toContain("Zero Client SDK");
+    expect(host.textContent).toContain("SHA-256");
+    expect(host.textContent).toContain("europe-west2");
 
     const cloudFilterBtn = Array.from(host.querySelectorAll("button")).find((btn) =>
       btn.textContent?.includes("Cloud & IaC")
@@ -130,7 +145,18 @@ describe("Ethereal Technologies pages & routing", () => {
     flush();
 
     expect(cloudFilterBtn?.getAttribute("aria-pressed")).toBe("true");
-    expect(host.querySelectorAll("article").length).toBe(3);
+    expect(host.querySelectorAll("[data-client-case-studies] article").length).toBe(3);
+    expect(host.querySelector('[data-studio-build="benchfolio"]')).not.toBeNull();
+
+    const leadershipFilterBtn = Array.from(host.querySelectorAll("button")).find((btn) =>
+      btn.textContent?.includes("Leadership")
+    );
+    expect(leadershipFilterBtn).toBeDefined();
+    leadershipFilterBtn?.click();
+    flush();
+
+    expect(leadershipFilterBtn?.getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelector('[data-studio-build="benchfolio"]')).toBeNull();
 
     const disclosureBtn = host.querySelector<HTMLButtonElement>(
       'button[aria-controls="track-record-panel"]'
@@ -167,6 +193,8 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(host.textContent).toContain(SITE.vatNumber);
     expect(host.textContent).toContain("AWS Solutions Architect Associate");
     expect(host.textContent).toContain("Google Cloud Certified Developer");
+    expect(host.textContent).toContain("Benchfolio");
+    expect(host.querySelector(`a[href="${BENCHFOLIO.websiteUrl}"]`)).not.toBeNull();
   });
 
   it("renders NotFoundPage for unmatched routes", () => {
@@ -188,6 +216,28 @@ describe("Ethereal Technologies pages & routing", () => {
       url: "https://agora.cleaning/",
       parentOrganization: { "@id": SCHEMA_IDS.organization },
     });
+    expect(homeOrg?.brand).toMatchObject({
+      name: "Agora",
+      url: "https://agora.cleaning/",
+    });
+    expect(Array.isArray(homeOrg?.owns)).toBe(true);
+    expect(homeOrg?.owns).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          "@id": SCHEMA_IDS.agora,
+          url: "https://agora.cleaning/",
+          creator: { "@id": SCHEMA_IDS.organization },
+        }),
+        expect.objectContaining({
+          "@type": "SoftwareApplication",
+          "@id": SCHEMA_IDS.benchfolio,
+          name: "Benchfolio",
+          applicationCategory: "BusinessApplication",
+          url: "https://benchfolio.studio/",
+          creator: { "@id": SCHEMA_IDS.organization },
+        }),
+      ])
+    );
     expect(JSON.stringify(homeOrg?.subjectOf)).toContain(`${SITE.baseUrl}/llms.txt`);
     expect(JSON.stringify(homeOrg?.subjectOf)).toContain(`${SITE.baseUrl}/llms-full.txt`);
     expect(JSON.stringify(home)).toContain("11274880");
@@ -345,5 +395,45 @@ describe("Ethereal Technologies pages & routing", () => {
     expect(corpus).not.toMatch(/\bagenc(y|ies)\b/i);
     expect(corpus).not.toMatch(/£500|100% of the booking fee/i);
     expect(corpus).not.toMatch(/commercial cleaning|multi-cleaner|certified cleaning report/i);
+  });
+
+  it("enforces canonical Benchfolio URLs, rel hygiene, and natural anchor text across routes", () => {
+    const disallowedAnchorTexts = new Set([
+      "benchfolio.studio",
+      "https://benchfolio.studio",
+      "https://benchfolio.studio/",
+      "visit benchfolio.studio",
+      "website",
+      "click here",
+    ]);
+
+    for (const routePath of ["/", "/work", "/about"]) {
+      const routeHost = document.createElement("div");
+      document.body.appendChild(routeHost);
+      const Router = createAppRouter(memoryHistory(routePath));
+      const unmountRoute = render(
+        () => <Router>{(props) => <SiteLayout>{props.children}</SiteLayout>}</Router>,
+        routeHost
+      );
+      flush();
+
+      const anchors = Array.from(routeHost.querySelectorAll('a[href*="benchfolio.studio"]'));
+      expect(anchors.length).toBeGreaterThanOrEqual(1);
+
+      for (const anchor of anchors) {
+        const href = anchor.getAttribute("href") ?? "";
+        const rel = anchor.getAttribute("rel") ?? "";
+        const text = anchor.textContent?.trim() ?? "";
+
+        expect(href).toBe("https://benchfolio.studio/");
+        expect(rel).toContain("noopener");
+        expect(rel).toContain("noreferrer");
+        expect(rel).not.toMatch(/\b(nofollow|ugc|sponsored)\b/i);
+        expect(disallowedAnchorTexts.has(text.toLowerCase())).toBe(false);
+      }
+
+      unmountRoute();
+      document.body.innerHTML = "";
+    }
   });
 });

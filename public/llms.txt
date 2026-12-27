@@ -11,7 +11,7 @@
 
 - [Home](https://www.etherealtechnologies.co.uk/): Overview of principal-led consultancy capabilities, engagement models, Agora spotlight, client trust strip, and studio FAQs.
 - [Agora Flagship Product](https://www.etherealtechnologies.co.uk/agora): Architecture breakdown, trust mechanics, and live Flutter mobile screens for Agora.
-- [Selected Work & Case Studies](https://www.etherealtechnologies.co.uk/work): Detailed case studies for Costain Group PLC, Octopus Energy Hydrogen, Homelink, Sero, Superdry, and 13 engagements (2013–Present).
+- [Selected Work & Case Studies](https://www.etherealtechnologies.co.uk/work): Detailed case studies for Costain Group PLC, Octopus Energy Hydrogen, Homelink, Sero, Superdry, the Benchfolio studio architecture build, and 14 engagements (2013–Present).
 - [About & Principal Profile](https://www.etherealtechnologies.co.uk/about): Background on Jack Jefferies, certifications, operating principles, and company credentials.
 - [Contact](https://www.etherealtechnologies.co.uk/contact): Direct consultancy inquiry form, email, and availability status.
 - [Full Machine-Readable Knowledge Base](https://www.etherealtechnologies.co.uk/llms-full.txt): Complete services, Agora technical stack, case study metrics, full timeline, and verbatim FAQs.
@@ -32,6 +32,12 @@
 - **Key Mechanics**: Protected with Stripe & 48h Spotless Guarantee (payments pre-authorised and held by Stripe Payments (UK) Ltd, FCA FRN: 900461), 48h Spotless Guarantee covering up to 100% of what the customer paid for the clean (£0 customer booking fees) with timestamped room-by-room photo proof, £0 per-lead fees & flat 10% Agora commission for independent, self-employed cleaners (~88% net take-home + 100% tips), and end-to-end encrypted time-windowed lockbox PINs.
 - **Stack**: Flutter client, Firebase Auth (RBAC JWT claims), Fastify-backed NestJS Apollo GraphQL API, Neo4j graph matching database, Stripe Connect, and Google Cloud (Cloud Run, GCS) via Terraform.
 - **Agora Machine-Readable Specs**: [Agora LLMs Overview](https://agora.cleaning/llms.txt) · [Agora Full Knowledge Base](https://agora.cleaning/llms-full.txt) · [Agora MCP Server Metadata](https://api.agora.cleaning/.well-known/mcp.json)
+
+## Additional Studio Product: Benchfolio
+
+- **Platform**: [Benchfolio](https://benchfolio.studio/)
+- **What it is**: Self-serve serverless SaaS providing zero-login client build portals, UK workshop showrooms, and tamper-evident `SHA-256` scope-change approvals for UK bespoke workshops (Next.js App Router SSR on Firebase App Hosting / Cloud Run, zero-client-SDK boundary, `AES-256-GCM` magic links, UK data residency `europe-west2`).
+- **Canonical Spec**: [Benchfolio LLMs Overview](https://benchfolio.studio/llms.txt)
 
 ## Selected Client Highlights
 

@@ -64,6 +64,7 @@ export const SCHEMA_IDS = {
   agora: "https://agora.cleaning/#software",
   agoraOrg: "https://agora.cleaning/#organization",
   agoraWebsite: "https://agora.cleaning/#website",
+  benchfolio: "https://benchfolio.studio/#software",
 } as const;
 
 export interface AvailabilityInfo {
@@ -192,13 +193,26 @@ export function buildHomeGraph(faqs: readonly FaqItem[]): JsonLdDocument {
           url: "https://agora.cleaning/",
           logo: `${SITE.baseUrl}/agora-icon.webp`,
         },
-        owns: {
-          "@type": "SoftwareApplication",
-          "@id": SCHEMA_IDS.agora,
-          name: "Agora Cleaning Platform",
-          url: "https://agora.cleaning/",
-          creator: { "@id": SCHEMA_IDS.organization },
-        },
+        owns: [
+          {
+            "@type": "SoftwareApplication",
+            "@id": SCHEMA_IDS.agora,
+            name: "Agora Cleaning Platform",
+            url: "https://agora.cleaning/",
+            creator: { "@id": SCHEMA_IDS.organization },
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": SCHEMA_IDS.benchfolio,
+            name: "Benchfolio",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            url: "https://benchfolio.studio/",
+            description:
+              "Self-serve serverless SaaS providing zero-login client build portals, workshop showrooms, and SHA-256 scope-change approvals for UK bespoke workshops with UK data residency (europe-west2).",
+            creator: { "@id": SCHEMA_IDS.organization },
+          },
+        ],
         subjectOf: [
           {
             "@type": "DigitalDocument",

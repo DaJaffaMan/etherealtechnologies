@@ -29,6 +29,30 @@ export const EtherealMark: Component<IconProps> = (props) => (
   </svg>
 );
 
+export const BenchfolioMark: Component<IconProps> = (props) => (
+  <svg
+    class={props.class ?? "w-9 h-9"}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect width="64" height="64" rx="14" fill="#141210" />
+    <path
+      d="M 18 7.5 H 46 L 56.5 18 V 46 L 46 56.5 H 18 L 7.5 46 V 18 Z"
+      fill="none"
+      stroke="#B8863B"
+      stroke-width="4.2"
+      stroke-linejoin="miter"
+    />
+    <path
+      d="M 17.5 16.5 H 31.9 C 37.9 16.5 40.6 19.4 40.6 23.8 C 40.6 27.6 38.1 29.9 33.9 30.8 C 39.2 31.5 42.4 34.4 42.4 39.2 C 42.4 44.4 38.6 47.5 32.2 47.5 H 17.5 V 44.6 L 19.6 44.3 C 20.7 44.2 21.1 43.7 21.1 42.7 V 21.3 C 21.1 20.3 20.7 19.8 19.6 19.7 L 17.5 19.4 Z M 27.3 19.9 H 30.4 C 33.1 19.9 34.5 21.4 34.5 23.9 C 34.5 26.7 33.0 28.6 29.9 28.6 H 27.3 Z M 27.3 32.8 H 30.6 C 34.4 32.8 36.1 35.0 36.1 38.5 C 36.1 42.1 34.3 44.1 30.6 44.1 H 27.3 Z"
+      fill="#F9F7F2"
+      fill-rule="evenodd"
+    />
+    <path d="M 45.8 14.6 L 49.6 18.4 L 45.8 22.2 L 42.0 18.4 Z" fill="#B8863B" />
+  </svg>
+);
+
 export const MenuIcon: Component<IconProps> = (props) => (
   <svg
     class={props.class ?? "w-4 h-4"}

@@ -1,4 +1,5 @@
 import { For, type Component } from "solid-js";
+import { BENCHFOLIO } from "../data/benchfolio";
 import { buildAboutGraph, SITE } from "../data/site";
 import { CERTIFICATIONS, LANGUAGES } from "../data/work";
 import { ArrowRightIcon, AwardIcon, GithubIcon, LinkedinIcon, MapPinIcon } from "../components/Icons";
@@ -20,7 +21,7 @@ const PRINCIPLES: readonly StudioPrinciple[] = [
   },
   {
     title: "Product-Minded Pragmatism",
-    body: "Operating Agora in production keeps every architectural recommendation anchored to real delivery velocity, unit economics, and operational simplicity.",
+    body: "Operating Agora and Benchfolio in production keeps every architectural recommendation anchored to real delivery velocity, unit economics, and operational simplicity.",
   },
 ];
 
@@ -59,11 +60,20 @@ export const AboutPage: Component = () => {
               <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
                 With over a decade across TypeScript, Java, Flutter, GraphQL supergraphs, RDBMS/OLAP
                 warehousing, Neo4j graph databases, and multi-cloud Terraform estates (AWS &amp; GCP),
-                we combine client consultancy with building and operating{" "}
+                we combine client consultancy with building in-house software — including{" "}
                 <a href="/agora" class="text-[var(--accent-text)] font-medium hover:underline">
                   Agora
                 </a>
-                , our in-house marketplace product.
+                , our live marketplace platform, and{" "}
+                <a
+                  href={BENCHFOLIO.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--accent-secondary-text)] font-medium hover:underline"
+                >
+                  Benchfolio
+                </a>
+                , a low-ops serverless SaaS for UK bespoke workshops.
               </p>
 
               {/* Working Principles */}

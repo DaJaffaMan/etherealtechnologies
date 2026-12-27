@@ -1,5 +1,6 @@
 import type { Component } from "solid-js";
 import { AGORA } from "../data/agora";
+import { BENCHFOLIO } from "../data/benchfolio";
 import { SITE } from "../data/site";
 import { ExternalLinkIcon, GithubIcon, LinkedinIcon } from "./Icons";
 
@@ -13,9 +14,18 @@ export const SiteFooter: Component = () => {
             {SITE.vatNumber} · {SITE.location}
           </p>
           <p class="m-0">
-            Principal-led engineering consultancy &amp; creator of{" "}
+            Principal-led engineering consultancy &amp; studio behind{" "}
             <a href="/agora" class="text-[var(--accent-text)] hover:underline">
               Agora
+            </a>{" "}
+            and{" "}
+            <a
+              href={BENCHFOLIO.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--accent-secondary-text)] hover:underline"
+            >
+              Benchfolio
             </a>
             .
           </p>
@@ -47,6 +57,15 @@ export const SiteFooter: Component = () => {
             class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-text)] hover:underline no-underline"
           >
             <span>Agora Cleaning</span>
+            <ExternalLinkIcon class="w-3 h-3 shrink-0" />
+          </a>
+          <a
+            href={BENCHFOLIO.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-secondary-text)] hover:underline no-underline"
+          >
+            <span>Benchfolio</span>
             <ExternalLinkIcon class="w-3 h-3 shrink-0" />
           </a>
           <span aria-hidden="true" class="opacity-40 px-1">

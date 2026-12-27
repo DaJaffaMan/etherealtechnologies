@@ -1,11 +1,19 @@
 import { For, type Component } from "solid-js";
 import { AGORA } from "../data/agora";
+import { BENCHFOLIO } from "../data/benchfolio";
 import { HOME_FAQS } from "../data/faqs";
 import { ENGAGEMENT_MODELS, SERVICE_PILLARS } from "../data/services";
 import { AVAILABILITY, buildHomeGraph, CLIENT_ORGS, SITE } from "../data/site";
 import { CASE_STUDIES, CERTIFICATIONS } from "../data/work";
+import { BenchfolioPreviewCard } from "../components/BenchfolioPreviewCard";
 import { FaqSection } from "../components/FaqSection";
-import { ArrowRightIcon, AwardIcon, CheckIcon, ExternalLinkIcon } from "../components/Icons";
+import {
+  ArrowRightIcon,
+  AwardIcon,
+  BenchfolioMark,
+  CheckIcon,
+  ExternalLinkIcon,
+} from "../components/Icons";
 import { SeoHead } from "../components/SeoHead";
 import { ThemePicture } from "../components/ThemePicture";
 
@@ -356,6 +364,76 @@ export const HomePage: Component = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Secondary Studio Product: Benchfolio */}
+          <div class="mt-6">
+            <p class="text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] mb-2.5 m-0">
+              {BENCHFOLIO.eyebrow}
+            </p>
+            <article class="studio-card studio-card-interactive rounded-2xl p-5 sm:p-6">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8">
+                  <div class="flex flex-wrap items-center gap-3 mb-3">
+                    <BenchfolioMark class="w-9 h-9 rounded-lg shrink-0 shadow-sm" />
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        {BENCHFOLIO.name}
+                      </span>
+                      <span class="glass-pill glass-pill-sky !py-0.5 !px-2.5 !text-[11px] font-mono">
+                        <span class="status-dot-sky" aria-hidden="true" />
+                        <span>{BENCHFOLIO.statusBadge}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)] m-0">
+                    {BENCHFOLIO.headline}
+                  </h3>
+                  <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] m-0">
+                    {BENCHFOLIO.summary}
+                  </p>
+
+                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <For each={BENCHFOLIO.highlights}>
+                      {(item) => (
+                        <div class="studio-surface-subtle rounded-xl p-3">
+                          <div class="text-[var(--text-secondary)]">{item.label}</div>
+                          <div class="font-bold mt-0.5 font-mono text-[var(--text-primary)]">
+                            {item.value}
+                          </div>
+                        </div>
+                      )}
+                    </For>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-1.5">
+                      <For each={BENCHFOLIO.stack}>
+                        {(tech) => (
+                          <span class="px-2 py-0.5 rounded text-[11px] font-mono studio-surface-subtle text-[var(--text-secondary)]">
+                            {tech}
+                          </span>
+                        )}
+                      </For>
+                    </div>
+                    <a
+                      href={BENCHFOLIO.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glass inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs font-semibold no-underline shrink-0"
+                    >
+                      <span>View Live Product</span>
+                      <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0 text-[var(--accent-text)]" />
+                    </a>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-4">
+                  <BenchfolioPreviewCard />
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
