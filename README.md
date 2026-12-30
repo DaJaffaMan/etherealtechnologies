@@ -8,16 +8,17 @@ Rebuilt with **SolidJS 2.0**, **Vite 8**, **Tailwind CSS v4**, and **Static Site
 
 ## Site Structure & Positioning
 
-Ethereal Technologies operates as a **principal-led software consultancy & product studio** — pairing senior cloud/application consultancy with our flagship in-house product, **[Agora Cleaning](https://agora.cleaning/)**.
+Ethereal Technologies operates as a **principal-led software consultancy & product studio**, pairing senior cloud/application consultancy with our flagship in-house product **[Agora Cleaning](https://agora.cleaning/)** and our studio SaaS product **[Benchfolio](https://benchfolio.studio/)**.
 
 Prerendered routes (`build/`):
 
-* `/` (`index.html`): Principal-led consultancy positioning, client trust strip, 4 core service pillars, Agora flagship spotlight, selected client work preview, and studio credentials.
+* `/` (`index.html`): Principal-led consultancy positioning, client trust strip, 4 core service pillars, Agora flagship spotlight, Benchfolio studio product card, selected client work preview, and studio credentials.
 * `/agora` (`agora/index.html`): Deep dive into the Agora cleaning marketplace (live on web & Google Play, independent local cleaners, multi-party Stripe Connect, and the Flutter + NestJS + GraphQL + Neo4j + GCP/Terraform architecture).
-* `/work` (`work/index.html`): Interactive capability filtering across 5 detailed client case studies (Costain, Octopus Energy Hydrogen, Homelink, Sero, Superdry) plus an expandable 13-engagement engineering track record (2013–Present).
+* `/benchfolio` (`benchfolio/index.html`): Deep dive into Benchfolio (self-serve SaaS for UK bespoke workshops with zero-login client build dossiers, zero-client-SDK Next.js SSR architecture blueprint, security mechanics, and FAQs).
+* `/work` (`work/index.html`): Interactive capability filtering across 5 detailed client case studies (Costain, Octopus Energy Hydrogen, Homelink, Sero, Superdry) plus the Benchfolio studio architecture build and an expandable 14-engagement engineering track record (2013-Present).
 * `/about` (`about/index.html`): Studio working principles, founder profile (Jack Jefferies), cloud certifications (AWS, GCP, Neo4j), and languages.
 * `/contact` (`contact/index.html`): Structured consultancy inquiry form (engagement type, timeline, project context) compiling a `mailto:` draft, accessible post-interaction validation, and one-click email copy.
-* `/404.html` & `/sitemap.xml`: Static 404 page and SEO sitemap generated automatically at build time.
+* `/404.html`, `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt`: Static 404 page and SEO sitemap generated automatically at build time, plus machine-readable AEO/GEO reference files in `public/`.
 
 ---
 
@@ -44,6 +45,7 @@ GCS Static Origin Bucket (ethereal-technologies-corporate-site)
 * **Prerendering (SSG)**: Vite 8 (`@solidjs/vite-plugin` Start SSR mode with `renderMode: "async"`) + `scripts/prerender.mjs` rendering every route to static HTML with per-route `<title>`, meta/OG tags, canonical URLs, and JSON-LD structured data.
 * **Testing**: Vitest (`jsdom`) covering theme override rules, contact form/mailto utilities, route rendering, reactive filters, and disclosure controls.
 * **IaC & CI/CD**: Terraform (`terraform/`) + GitHub Actions (`.github/workflows/deploy.yml`) running `typecheck`, `test`, `build`, `terraform apply`, and GCS artifact sync.
+* **AI Agent Context**: See [`AGENTS.md`](./AGENTS.md) for repo invariants, route/SEO/AEO parity rules, verification gates, and global skill routing.
 
 ---
 
