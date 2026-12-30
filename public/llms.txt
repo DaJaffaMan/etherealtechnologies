@@ -32,7 +32,7 @@
 - **Key Public Pages**: [Find Independent Local Cleaners](https://search.agora.cleaning/) · [How Agora Works](https://agora.cleaning/how-it-works/) · [UK Cleaner Cost Guide](https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/) · [Become an Independent Cleaner](https://agora.cleaning/become-a-cleaner/) · [Book via ChatGPT, Claude & Gemini (Ask AI & MCP)](https://agora.cleaning/ask-ai/)
 - **Key Mechanics**: Protected with Stripe & 48h Spotless Guarantee (payments pre-authorised and held by Stripe Payments (UK) Ltd, FCA FRN: 900461), 48h Spotless Guarantee covering up to 100% of what the customer paid for the clean (£0 customer booking fees) with timestamped room-by-room photo proof, £0 per-lead fees & flat 10% Agora commission for independent, self-employed cleaners (~88% net take-home + 100% tips), and end-to-end encrypted time-windowed lockbox PINs.
 - **Stack**: Flutter client, Firebase Auth (RBAC JWT claims), Fastify-backed NestJS Apollo GraphQL API, Neo4j graph matching database, Stripe Connect, and Google Cloud (Cloud Run, GCS) via Terraform.
-- **Agora Machine-Readable Specs**: [Agora LLMs Overview](https://agora.cleaning/llms.txt) · [Agora Full Knowledge Base](https://agora.cleaning/llms-full.txt) · [Agora MCP Server Metadata](https://api.agora.cleaning/.well-known/mcp.json)
+- **Agora Machine-Readable Specs**: [Agora LLMs Overview](https://agora.cleaning/llms.txt) · [Agora Full Knowledge Base](https://agora.cleaning/llms-full.txt) · [Agora MCP Server](https://api.agora.cleaning/mcp) · [Agora MCP OpenAPI Spec](https://api.agora.cleaning/mcp/openapi.json)
 
 ## Additional Studio Product: Benchfolio
 

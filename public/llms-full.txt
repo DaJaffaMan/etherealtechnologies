@@ -49,13 +49,13 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 
 - **Distribution**: Live in production across [Agora Cleaning](https://agora.cleaning/) and Google Play (https://play.google.com/store/apps/details?id=cleaning.agora&hl=en).
 - **Key Public Pages**: [Find Independent Local Cleaners](https://search.agora.cleaning/) · [How Agora Works](https://agora.cleaning/how-it-works/) · [UK Cleaner Cost Guide](https://agora.cleaning/guides/how-much-does-a-cleaner-cost-uk/) · [Become an Independent Cleaner](https://agora.cleaning/become-a-cleaner/) · [Book via ChatGPT, Claude & Gemini (Ask AI & MCP)](https://agora.cleaning/ask-ai/)
-- **Machine-Readable Endpoints**: https://agora.cleaning/llms.txt · https://agora.cleaning/llms-full.txt · https://api.agora.cleaning/.well-known/mcp.json
-- **Supply Network**: Independent, self-employed local UK cleaners with verified profiles, schedules, and £0 per-lead fees.
+- **Machine-Readable Endpoints**: https://agora.cleaning/llms.txt · https://agora.cleaning/llms-full.txt · https://api.agora.cleaning/mcp · https://api.agora.cleaning/mcp/openapi.json
+- **Supply Network**: Independent, self-employed local UK cleaners with optional verification badges, schedules, and £0 per-lead fees.
 - **Marketplace Trust & Payment Mechanics**:
   - **Protected with Stripe & 48h Spotless Guarantee (£0 Customer Booking Fees)**: Customer payments are pre-authorised and held by Stripe Payments (UK) Ltd (FCA FRN: 900461) until after verified completion.
   - **48h Spotless Guarantee & Photo Proof (Up to 100% Covered)**: Interactive room checklists with timestamped before/after photos backed by a 48h domestic / 72h end-of-tenancy guarantee covering up to 100% of what the customer paid for the clean (£0 customer booking fees).
   - **£0 Per-Lead Fees · Flat 10% Commission (~88% Net Take-Home)**: Independent, self-employed cleaners keep 100% of tips and pay £0 pay-to-bid lead charges (`0%` Agora commission during launch promos; `1.5% + 20p` Stripe card processing applies), instead of losing `30%–45%` to traditional intermediary mark-ups.
-  - **Encrypted Time-Windowed Lockbox Access (E2E Encrypted PINs)**: Key safe codes encrypted end-to-end, revealed strictly during the active booking window, and guarded with screenshot protection.
+  - **Encrypted Time-Windowed Lockbox Access (E2E Encrypted PINs)**: Key safe codes encrypted end-to-end, released 30 minutes before arrival for the active booking window, and guarded with screenshot protection.
 - **End-to-End 6-Node Architecture**:
   1. `01 · Flutter Client` (Flutter, Dart, Responsive Web, Google Play): Booking wizard, property blueprint estimator, checklist proof uploads, lockbox shield.
   2. `02 · Firebase Auth` (Firebase Auth, JWT Guards, RBAC Claims): Stateless JWT verification isolating homeowner, cleaner, and admin roles.
@@ -76,7 +76,7 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 - **End-to-End 6-Node Architecture**:
   1. `01 · Next.js App Router` (Next.js App Router, TypeScript, SSR, Playwright): Zero-client-SDK server rendering for Workshop Showrooms, free UK craft calculators, and private Client Folios.
   2. `02 · Magic Links & PINs` (AES-256-GCM, scrypt, HttpOnly Cookies, Zero-Login): Commission-scoped encrypted magic links, optional 4-digit scrypt PIN locks, and crawler-safe Open Graph metadata.
-  3. `03 · Firebase Admin SDK` (Firebase Admin SDK, Server Actions, Strict Typing, Zod): Server-only data access boundary enforcing plan limits and transactional updates.
+  3. `03 · Firebase Admin SDK` (Firebase Admin SDK, Route Handlers, Strict Typing, Zod): Server-only data access boundary enforcing plan limits and transactional updates.
   4. `04 · Firestore (europe-west2)` (Cloud Firestore, Firebase Storage, Firestore Rules, europe-west2): London-pinned storage with default-deny client rules and self-serve UK GDPR JSON export/erasure.
   5. `05 · SHA-256 Variation Log` (SHA-256, VAT-Aware GBP, Dual Receipts, A4 Print CSS): Immutable digest over before/after GBP totals, UK VAT breakdown, revised dates, and A4 handover dossiers.
   6. `06 · Firebase App Hosting` (Firebase App Hosting, Cloud Run, europe-west4, Stripe UK): Scale-to-zero SSR compute in europe-west4, Stripe UK subscriptions, and 0% payment cut on client job invoices.
@@ -132,7 +132,7 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 - **How do Agora's fees for independent cleaners compare with UK lead directories and intermediaries?**
   Independent, self-employed cleaners pay £0 per-lead bidding fees and £0 directory subscriptions, and customers pay £0 booking fees. Standard bookings carry a transparent flat 10% Agora commission (plus 1.5% + 20p Stripe card processing, with 0% Agora commission promo periods), letting independent local cleaners keep ~88% net take-home and 100% of tips instead of losing 30–45% to traditional intermediary mark-ups.
 - **How does Agora protect homeowner property access and lockbox codes?**
-  Property key-safe and lockbox PINs are end-to-end encrypted, revealed strictly within the active booking window, and protected with client screenshot shielding and GPS check-in workflows.
+  Property key-safe and lockbox PINs are end-to-end encrypted, released 30 minutes before arrival for the active booking window, and protected with client screenshot shielding and GPS check-in workflows.
 - **What technology architecture powers Agora in production?**
   Agora runs on a cross-platform Flutter client (Android & web), Firebase Authentication with role-isolated JWT claims, a Fastify-backed NestJS Apollo GraphQL API, a Neo4j graph matching database, Stripe Connect multi-party payment pre-authorisation and UK bank payouts, and repeatable Google Cloud infrastructure managed with Terraform.
 
