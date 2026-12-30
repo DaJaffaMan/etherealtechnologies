@@ -25,7 +25,7 @@ provider "cloudflare" {
 }
 
 # GCS Bucket for Static Site
-# Named independently of domain — Cloudflare Worker rewrites requests to this bucket's public URL.
+# Named independently of domain; Cloudflare Worker rewrites requests to this bucket's public URL.
 # GCS requires Search Console domain verification to use a domain-named bucket, which we avoid here.
 resource "google_storage_bucket" "static_site" {
   name          = var.bucket_name
@@ -34,7 +34,7 @@ resource "google_storage_bucket" "static_site" {
 
   website {
     main_page_suffix = "index.html"
-    not_found_page   = "index.html" # React router handling
+    not_found_page   = "index.html" # Fallback handled by Cloudflare Worker (/404.html)
   }
 
   cors {
