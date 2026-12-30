@@ -76,7 +76,7 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 - **End-to-End 6-Node Architecture**:
   1. `01 · Next.js App Router` (Next.js App Router, TypeScript, SSR, Playwright): Zero-client-SDK server rendering for Workshop Showrooms, free UK craft calculators, and private Client Folios.
   2. `02 · Magic Links & PINs` (AES-256-GCM, scrypt, HttpOnly Cookies, Zero-Login): Commission-scoped encrypted magic links, optional 4-digit scrypt PIN locks, and crawler-safe Open Graph metadata.
-  3. `03 · Firebase Admin SDK` (Firebase Admin SDK, Server Actions, Strict Typing, Zod): Server-only data access boundary enforcing plan limits and transactional updates.
+  3. `03 · Firebase Admin SDK` (Firebase Admin SDK, Route Handlers, Strict Typing, Zod): Server-only data access boundary enforcing plan limits and transactional updates.
   4. `04 · Firestore (europe-west2)` (Cloud Firestore, Firebase Storage, Firestore Rules, europe-west2): London-pinned storage with default-deny client rules and self-serve UK GDPR JSON export/erasure.
   5. `05 · SHA-256 Variation Log` (SHA-256, VAT-Aware GBP, Dual Receipts, A4 Print CSS): Immutable digest over before/after GBP totals, UK VAT breakdown, revised dates, and A4 handover dossiers.
   6. `06 · Firebase App Hosting` (Firebase App Hosting, Cloud Run, europe-west4, Stripe UK): Scale-to-zero SSR compute in europe-west4, Stripe UK subscriptions, and 0% payment cut on client job invoices.

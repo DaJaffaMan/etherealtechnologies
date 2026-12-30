@@ -230,13 +230,13 @@ export const BENCHFOLIO: BenchfolioData = {
       layer: "DATA BOUNDARY",
       role: "Server-Only Data Access Layer",
       summary:
-        "All reads and mutations pass through typed server actions and route handlers backed by Firebase Admin SDK, centralising validation, authorisation, and audit record creation in one audited boundary.",
+        "All public, client-folio, and privileged studio reads and mutations pass through typed Next.js Route Handlers and Server Components backed by Firebase Admin SDK, centralising validation, authorisation, and audit record creation in one audited boundary.",
       decisions: [
         "Strict separation between authenticated maker sessions and token-gated client actions",
         "Server-side enforcement of plan limits across Workshop Free, Maker, and Studio tiers",
         "Transactional writes keeping quote totals, variation statuses, and receipt dispatch aligned",
       ],
-      technologies: ["Firebase Admin SDK", "Server Actions", "Strict Typing", "Zod"],
+      technologies: ["Firebase Admin SDK", "Route Handlers", "Strict Typing", "Zod"],
     },
     {
       id: "firestore",
