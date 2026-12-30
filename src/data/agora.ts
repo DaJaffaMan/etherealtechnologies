@@ -131,10 +131,10 @@ export const AGORA: AgoraData = {
       badge: "DISCOVERY & TRUST",
       title: "Verified Pro Profiles & Before/After Proof",
       caption:
-        "Stripe-verified independent cleaner badges, lockbox return reliability scores, and interactive before/after restoration galleries.",
+        "Identity Checked independent cleaner badges, Spotless Re-Clean Pledge status, and interactive before/after restoration galleries.",
       lightSrc: "/agora-screens/light/cleaner-profile.webp",
       darkSrc: "/agora-screens/dark/cleaner-profile.webp",
-      alt: "Agora mobile screen showing a verified cleaner profile with before and after restoration photos",
+      alt: "Agora mobile screen showing an Identity Checked cleaner profile with Spotless Re-Clean Pledge badge and before/after restoration photos",
       width: 873,
       height: 1806,
     },
@@ -155,7 +155,7 @@ export const AGORA: AgoraData = {
       badge: "PAYMENTS & PAYOUTS",
       title: "Protected Stripe Payouts & 10% Fair Fees",
       caption:
-        "24-hour post-clean clearance, instant cash-out via Stripe Connect, and transparent fee reporting (~88% independent cleaner take-home).",
+        "48h/72h post-clean Stripe clearance, instant cash-out via Stripe Connect, and transparent fee reporting (~88% independent cleaner take-home).",
       lightSrc: "/agora-screens/light/payout-settings.webp",
       darkSrc: "/agora-screens/dark/payout-settings.webp",
       alt: "Agora earnings and payouts screen showing Stripe Connect payout balance, instant cash out, and flat 10% fee breakdown",
