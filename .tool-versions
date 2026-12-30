@@ -1,5 +1,5 @@
 terraform 1.5.7
-python 3.11.5
+python 3.14.11
 nodejs 22.20.0
 pnpm 9.1.0
-gcloud 455.0.0
+gcloud 596.0.2
