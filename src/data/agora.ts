@@ -102,7 +102,7 @@ export const AGORA: AgoraData = {
     {
       label: "Supply Network",
       value: "Independent Cleaners",
-      detail: "Independent, self-employed local cleaners with verified profiles, schedules & £0 per-lead fees.",
+      detail: "Independent, self-employed local cleaners with optional verification badges, schedules & £0 per-lead fees.",
     },
     {
       label: "Payment Protection",
@@ -129,9 +129,9 @@ export const AGORA: AgoraData = {
     {
       id: "cleaner-profile",
       badge: "DISCOVERY & TRUST",
-      title: "Verified Pro Profiles & Before/After Proof",
+      title: "Independent Pro Profiles & Before/After Proof",
       caption:
-        "Identity Checked independent cleaner badges, Spotless Re-Clean Pledge status, and interactive before/after restoration galleries.",
+        "Optional Identity Checked badges, Spotless Re-Clean Pledge status, and interactive before/after restoration galleries.",
       lightSrc: "/agora-screens/light/cleaner-profile.webp",
       darkSrc: "/agora-screens/dark/cleaner-profile.webp",
       alt: "Agora mobile screen showing an Identity Checked cleaner profile with Spotless Re-Clean Pledge badge and before/after restoration photos",
@@ -206,7 +206,7 @@ export const AGORA: AgoraData = {
       title: "Encrypted Time-Windowed Lockbox Access",
       metric: "E2E Encrypted PINs",
       description:
-        "Property key safe codes are end-to-end encrypted, scoped strictly to the active booking window, and protected by screenshot shields.",
+        "Property key safe codes are end-to-end encrypted, released 30 minutes before arrival for the active booking window, and protected by screenshot shields.",
     },
   ],
   architectureNodes: [

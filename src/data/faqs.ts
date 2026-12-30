@@ -50,7 +50,7 @@ export const AGORA_FAQS: readonly FaqItem[] = [
   {
     question: "How does Agora protect homeowner property access and lockbox codes?",
     answer:
-      "Property key-safe and lockbox PINs are end-to-end encrypted, revealed strictly within the active booking window, and protected with client screenshot shielding and GPS check-in workflows.",
+      "Property key-safe and lockbox PINs are end-to-end encrypted, released 30 minutes before arrival for the active booking window, and protected with client screenshot shielding and GPS check-in workflows.",
   },
   {
     question: "What technology architecture powers Agora in production?",
