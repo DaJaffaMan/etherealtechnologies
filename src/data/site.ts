@@ -65,6 +65,8 @@ export const SCHEMA_IDS = {
   agoraOrg: "https://agora.cleaning/#organization",
   agoraWebsite: "https://agora.cleaning/#website",
   benchfolio: "https://benchfolio.studio/#software",
+  benchfolioOrg: "https://benchfolio.studio/#organization",
+  benchfolioWebsite: "https://benchfolio.studio/#website",
 } as const;
 
 export interface AvailabilityInfo {
@@ -80,6 +82,7 @@ export const AVAILABILITY: AvailabilityInfo = {
 export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Agora", href: "/agora" },
+  { label: "Benchfolio", href: "/benchfolio" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
 ];
@@ -180,19 +183,36 @@ export function buildHomeGraph(faqs: readonly FaqItem[]): JsonLdDocument {
           addressCountry: "GB",
         },
         sameAs: [SITE.githubUrl, SITE.linkedinUrl, SITE.companiesHouseUrl],
-        subOrganization: {
-          "@type": "Organization",
-          "@id": SCHEMA_IDS.agoraOrg,
-          name: "Agora Cleaning",
-          url: "https://agora.cleaning/",
-          parentOrganization: { "@id": SCHEMA_IDS.organization },
-        },
-        brand: {
-          "@type": "Brand",
-          name: "Agora",
-          url: "https://agora.cleaning/",
-          logo: `${SITE.baseUrl}/agora-icon.webp`,
-        },
+        subOrganization: [
+          {
+            "@type": "Organization",
+            "@id": SCHEMA_IDS.agoraOrg,
+            name: "Agora Cleaning",
+            url: "https://agora.cleaning/",
+            parentOrganization: { "@id": SCHEMA_IDS.organization },
+          },
+          {
+            "@type": "Organization",
+            "@id": SCHEMA_IDS.benchfolioOrg,
+            name: "Benchfolio",
+            url: "https://benchfolio.studio/",
+            parentOrganization: { "@id": SCHEMA_IDS.organization },
+          },
+        ],
+        brand: [
+          {
+            "@type": "Brand",
+            name: "Agora",
+            url: "https://agora.cleaning/",
+            logo: `${SITE.baseUrl}/agora-icon.webp`,
+          },
+          {
+            "@type": "Brand",
+            name: "Benchfolio",
+            url: "https://benchfolio.studio/",
+            logo: `${SITE.baseUrl}/benchfolio-icon.svg`,
+          },
+        ],
         owns: [
           {
             "@type": "SoftwareApplication",
@@ -318,6 +338,74 @@ export function buildAgoraGraph(faqs: readonly FaqItem[]): JsonLdDocument {
         provider: { "@id": SCHEMA_IDS.agoraOrg },
       },
       buildFaqNode("/agora", faqs),
+    ],
+  };
+}
+
+export function buildBenchfolioGraph(faqs: readonly FaqItem[]): JsonLdDocument {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildBreadcrumbNode([
+        { name: "Home", path: "/" },
+        { name: "Benchfolio", path: "/benchfolio" },
+      ]),
+      {
+        "@type": "Organization",
+        "@id": SCHEMA_IDS.organization,
+        name: SITE.name,
+        legalName: SITE.legalName,
+        url: `${SITE.baseUrl}/`,
+        subOrganization: { "@id": SCHEMA_IDS.benchfolioOrg },
+        owns: { "@id": SCHEMA_IDS.benchfolio },
+      },
+      {
+        "@type": "Organization",
+        "@id": SCHEMA_IDS.benchfolioOrg,
+        name: "Benchfolio",
+        url: "https://benchfolio.studio/",
+        parentOrganization: { "@id": SCHEMA_IDS.organization },
+      },
+      {
+        "@type": "WebSite",
+        "@id": SCHEMA_IDS.benchfolioWebsite,
+        name: "Benchfolio",
+        url: "https://benchfolio.studio/",
+        publisher: { "@id": SCHEMA_IDS.benchfolioOrg },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": SCHEMA_IDS.benchfolio,
+        name: "Benchfolio",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: "https://benchfolio.studio/",
+        image: `${SITE.baseUrl}/benchfolio-icon.svg`,
+        isPartOf: { "@id": SCHEMA_IDS.benchfolioWebsite },
+        areaServed: {
+          "@type": "Country",
+          name: "United Kingdom",
+        },
+        description:
+          "Self-serve serverless SaaS built and operated in-house by Ethereal Technologies Ltd for UK bespoke workshops, delivering Workshop Showrooms, zero-login Client Folios, 1-tap SHA-256 scope approvals, 0% payment cut, and London (europe-west2) data residency.",
+        featureList: [
+          "Public Workshop Showrooms with curated Materials Libraries and photo Enquiry Inbox",
+          "Zero-login Client Folios with AES-256-GCM magic links and optional scrypt 4-digit PIN locks",
+          "1-tap SHA-256 tamper-evident variation orders and VAT-aware GBP quote acceptance",
+          "0% payment cut via BYO UK Faster Payments, BACS, or Stripe UK payment links",
+          "Strict zero-client-SDK Next.js App Router SSR boundary with Firebase Admin SDK",
+          "UK data residency in europe-west2 (London) with self-serve GDPR JSON export and erasure",
+        ],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "GBP",
+        },
+        creator: { "@id": SCHEMA_IDS.organization },
+        publisher: { "@id": SCHEMA_IDS.organization },
+        provider: { "@id": SCHEMA_IDS.benchfolioOrg },
+      },
+      buildFaqNode("/benchfolio", faqs),
     ],
   };
 }

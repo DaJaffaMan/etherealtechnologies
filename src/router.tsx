@@ -1,6 +1,7 @@
 import { createRouter, defineRoutes, intentPreload, type RouterHistory } from "@solidjs/router";
 import { AboutPage } from "./pages/AboutPage";
 import { AgoraPage } from "./pages/AgoraPage";
+import { BenchfolioPage } from "./pages/BenchfolioPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -14,6 +15,10 @@ export const routes = defineRoutes([
   {
     path: "/agora",
     component: AgoraPage,
+  },
+  {
+    path: "/benchfolio",
+    component: BenchfolioPage,
   },
   {
     path: "/work",

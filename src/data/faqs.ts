@@ -58,3 +58,31 @@ export const AGORA_FAQS: readonly FaqItem[] = [
       "Agora runs on a cross-platform Flutter client (Android & web), Firebase Authentication with role-isolated JWT claims, a Fastify-backed NestJS Apollo GraphQL API, a Neo4j graph matching database, Stripe Connect multi-party payment pre-authorisation and UK bank payouts, and repeatable Google Cloud infrastructure managed with Terraform.",
   },
 ];
+
+export const BENCHFOLIO_FAQS: readonly FaqItem[] = [
+  {
+    question: "What is Benchfolio and who built it?",
+    answer:
+      "Benchfolio is a self-serve serverless SaaS platform built for independent UK bespoke workshops across joinery, furniture making, jewellery, luthiers, and heritage restoration. It provides public Workshop Showrooms, Materials Libraries, zero-login Client Folios, and SHA-256 variation approvals, and is engineered and operated in-house by Ethereal Technologies Ltd (Company No. 11274880).",
+  },
+  {
+    question: "How do zero-login Client Folios and PIN locks protect client privacy?",
+    answer:
+      "Clients open their private build dossier straight from an AES-256-GCM encrypted magic link with no account creation or password needed. No Firebase client SDK is shipped to the browser, optional 4-digit PIN locks use scrypt hashing with signed HttpOnly cookies, and link-preview crawlers never receive PIN-protected build titles.",
+  },
+  {
+    question: "How do SHA-256 scope approvals and the 0% payment cut work?",
+    answer:
+      "When a client accepts a UK VAT-aware quote or approves a mid-build variation, Benchfolio records a deterministic SHA-256 verification hash locking the before and after GBP totals and completion date alongside dual email receipts. Makers bring their own Faster Payments, BACS, or Stripe UK links, so Benchfolio takes 0% commission on client jobs.",
+  },
+  {
+    question: "Where is Benchfolio data stored and how is UK GDPR handled?",
+    answer:
+      "Cloud Firestore and Firebase Storage reside in europe-west2 (London, UK), while Firebase App Hosting SSR compute runs in europe-west4 (Netherlands, the closest EU region supported by Firebase App Hosting). Private client and brief links run zero third-party tracking, and workshops can trigger self-serve UK GDPR JSON export or account erasure at any time.",
+  },
+  {
+    question: "What technology architecture powers Benchfolio in production?",
+    answer:
+      "Benchfolio runs on Next.js App Router SSR with TypeScript, a strict server-only Firebase Admin SDK boundary, lockdown Firestore security rules, Firebase App Hosting on Cloud Run, Stripe UK subscription billing, and automated Playwright end-to-end and accessibility test suites.",
+  },
+];

@@ -1,10 +1,19 @@
-import type { Component } from "solid-js";
+import { Show, type Component } from "solid-js";
+import { useInRouter, useLocation } from "@solidjs/router";
 import { AGORA } from "../data/agora";
 import { BENCHFOLIO } from "../data/benchfolio";
 import { SITE } from "../data/site";
 import { ExternalLinkIcon, GithubIcon, LinkedinIcon } from "./Icons";
 
 export const SiteFooter: Component = () => {
+  const inRouter = useInRouter();
+  const location = inRouter ? useLocation() : undefined;
+
+  const pathname = () => location?.pathname ?? "/";
+  const isAgoraRoute = () => pathname() === "/agora" || pathname().startsWith("/agora/");
+  const isBenchfolioRoute = () =>
+    pathname() === "/benchfolio" || pathname().startsWith("/benchfolio/");
+
   return (
     <footer class="relative z-10 border-t border-[var(--border-hairline)] bg-[var(--surface-header)] backdrop-blur-md py-8 px-5 text-xs text-[var(--text-secondary)]">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -15,18 +24,25 @@ export const SiteFooter: Component = () => {
           </p>
           <p class="m-0">
             Principal-led engineering consultancy &amp; studio behind{" "}
-            <a href="/agora" class="text-[var(--accent-text)] hover:underline">
-              Agora
-            </a>{" "}
-            and{" "}
-            <a
-              href={BENCHFOLIO.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[var(--accent-secondary-text)] hover:underline"
+            <Show
+              when={!isBenchfolioRoute()}
+              fallback={
+                <a href="/benchfolio" class="text-[var(--accent-secondary-text)] hover:underline">
+                  Benchfolio
+                </a>
+              }
             >
-              Benchfolio
-            </a>
+              <a href="/agora" class="text-[var(--accent-text)] hover:underline">
+                Agora
+              </a>
+            </Show>
+            <Show when={!isAgoraRoute() && !isBenchfolioRoute()}>
+              {" "}
+              and{" "}
+              <a href="/benchfolio" class="text-[var(--accent-secondary-text)] hover:underline">
+                Benchfolio
+              </a>
+            </Show>
             .
           </p>
         </div>
@@ -50,24 +66,28 @@ export const SiteFooter: Component = () => {
           >
             Contact
           </a>
-          <a
-            href={AGORA.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-text)] hover:underline no-underline"
-          >
-            <span>Agora Cleaning</span>
-            <ExternalLinkIcon class="w-3 h-3 shrink-0" />
-          </a>
-          <a
-            href={BENCHFOLIO.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-secondary-text)] hover:underline no-underline"
-          >
-            <span>Benchfolio</span>
-            <ExternalLinkIcon class="w-3 h-3 shrink-0" />
-          </a>
+          <Show when={!isBenchfolioRoute()}>
+            <a
+              href={AGORA.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-text)] hover:underline no-underline"
+            >
+              <span>Agora Cleaning</span>
+              <ExternalLinkIcon class="w-3 h-3 shrink-0" />
+            </a>
+          </Show>
+          <Show when={!isAgoraRoute()}>
+            <a
+              href={BENCHFOLIO.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 min-h-11 px-2 text-[var(--accent-secondary-text)] hover:underline no-underline"
+            >
+              <span>Benchfolio</span>
+              <ExternalLinkIcon class="w-3 h-3 shrink-0" />
+            </a>
+          </Show>
           <span aria-hidden="true" class="opacity-40 px-1">
             ·
           </span>

@@ -12,6 +12,7 @@ const SITE_ORIGIN = "https://www.etherealtechnologies.co.uk";
 const ROUTES = [
   { path: "/", outFile: "index.html", priority: "1.0" },
   { path: "/agora", outFile: path.join("agora", "index.html"), priority: "0.9" },
+  { path: "/benchfolio", outFile: path.join("benchfolio", "index.html"), priority: "0.9" },
   { path: "/work", outFile: path.join("work", "index.html"), priority: "0.9" },
   { path: "/about", outFile: path.join("about", "index.html"), priority: "0.8" },
   { path: "/contact", outFile: path.join("contact", "index.html"), priority: "0.8" },

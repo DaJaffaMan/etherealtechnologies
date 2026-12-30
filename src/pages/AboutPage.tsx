@@ -1,5 +1,4 @@
 import { For, type Component } from "solid-js";
-import { BENCHFOLIO } from "../data/benchfolio";
 import { buildAboutGraph, SITE } from "../data/site";
 import { CERTIFICATIONS, LANGUAGES } from "../data/work";
 import { ArrowRightIcon, AwardIcon, GithubIcon, LinkedinIcon, MapPinIcon } from "../components/Icons";
@@ -66,9 +65,7 @@ export const AboutPage: Component = () => {
                 </a>
                 , our live marketplace platform, and{" "}
                 <a
-                  href={BENCHFOLIO.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/benchfolio"
                   class="text-[var(--accent-secondary-text)] font-medium hover:underline"
                 >
                   Benchfolio

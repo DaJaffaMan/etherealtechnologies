@@ -243,15 +243,24 @@ export const WorkPage: Component = () => {
                       )}
                     </For>
                   </div>
-                  <a
-                    href={BENCHFOLIO.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-glass inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs font-semibold no-underline shrink-0"
-                  >
-                    <span>Explore Benchfolio</span>
-                    <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0 text-[var(--accent-text)]" />
-                  </a>
+                  <div class="flex flex-wrap gap-2">
+                    <a
+                      href="/benchfolio"
+                      class="btn-primary inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs font-semibold no-underline shrink-0"
+                    >
+                      <span>Benchfolio Case Study</span>
+                      <ArrowRightIcon class="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                    <a
+                      href={BENCHFOLIO.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-glass inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full text-xs font-semibold no-underline shrink-0"
+                    >
+                      <span>Explore Benchfolio</span>
+                      <ExternalLinkIcon class="w-3.5 h-3.5 shrink-0 text-[var(--accent-text)]" />
+                    </a>
+                  </div>
                 </div>
               </article>
             </section>

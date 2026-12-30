@@ -11,7 +11,7 @@ Languages: English (Native Proficiency), Japanese (Intermediate · JLPT N3/N4 Le
 
 ## 1. Positioning & Operating Philosophy
 
-Ethereal Technologies is a principal-led software consultancy and product studio. Clients work directly with the principal engineer designing cloud topologies, auditing legacy protocols, mentoring engineers, and shipping production releases, without account management intermediaries. Alongside B2B client engagements, Ethereal Technologies designs, engineers, and operates [Agora Cleaning](https://agora.cleaning/), a live two-sided UK home cleaning marketplace platform.
+Ethereal Technologies is a principal-led software consultancy and product studio. Clients work directly with the principal engineer designing cloud topologies, auditing legacy protocols, mentoring engineers, and shipping production releases, without account management intermediaries. Alongside B2B client engagements, Ethereal Technologies designs, engineers, and operates [Agora Cleaning](https://agora.cleaning/), a live two-sided UK home cleaning marketplace platform, and [Benchfolio](https://benchfolio.studio/), a self-serve serverless SaaS for UK bespoke workshops.
 
 - **Current Availability**: Available for select Q1/Q2 engagements (architecture audits, embedded principal delivery & zero-to-one platform builds).
 - **Commercial Approach**: Scoped directly per engagement (fixed-scope audits, sprint/quarterly embedded leadership, or milestone product builds); hourly/day rates are discussed privately on inquiry.
@@ -69,8 +69,17 @@ Ethereal Technologies is a principal-led software consultancy and product studio
 ## 3B. Additional Studio Product: Benchfolio (https://benchfolio.studio/)
 
 - **Platform**: [Benchfolio](https://benchfolio.studio/)
-- **What it is**: Self-serve serverless SaaS providing zero-login client build portals, UK workshop showrooms, and tamper-evident `SHA-256` scope-change approvals for UK bespoke workshops.
-- **Key Architecture**: Next.js App Router SSR on Firebase App Hosting (Cloud Run), strict zero-client-SDK Admin-only data boundary, `AES-256-GCM` magic links, `scrypt` PIN verification with signed `HttpOnly` cookies, and UK Firestore/Storage data residency (`europe-west2`).
+- **Architecture Case Study**: https://www.etherealtechnologies.co.uk/benchfolio
+- **What it is**: Self-serve serverless SaaS providing zero-login client build portals, UK workshop showrooms, and tamper-evident `SHA-256` scope-change approvals for UK bespoke workshops across joinery, furniture making, jewellery, luthiers, and heritage restoration.
+- **Key Public Pages**: [UK Workshop Directory](https://benchfolio.studio/workshops) · [Free UK Workshop Tools](https://benchfolio.studio/tools) · [Walnut Dining Table Client Folio Demo](https://benchfolio.studio/demo/walnut-table)
+- **Machine-Readable Endpoints**: https://benchfolio.studio/llms.txt · https://benchfolio.studio/llms-full.txt
+- **End-to-End 6-Node Architecture**:
+  1. `01 · Next.js App Router` (Next.js App Router, TypeScript, SSR, Playwright): Zero-client-SDK server rendering for Workshop Showrooms, free UK craft calculators, and private Client Folios.
+  2. `02 · Magic Links & PINs` (AES-256-GCM, scrypt, HttpOnly Cookies, Zero-Login): Commission-scoped encrypted magic links, optional 4-digit scrypt PIN locks, and crawler-safe Open Graph metadata.
+  3. `03 · Firebase Admin SDK` (Firebase Admin SDK, Server Actions, Strict Typing, Zod): Server-only data access boundary enforcing plan limits and transactional updates.
+  4. `04 · Firestore (europe-west2)` (Cloud Firestore, Firebase Storage, Firestore Rules, europe-west2): London-pinned storage with default-deny client rules and self-serve UK GDPR JSON export/erasure.
+  5. `05 · SHA-256 Variation Log` (SHA-256, VAT-Aware GBP, Dual Receipts, A4 Print CSS): Immutable digest over before/after GBP totals, UK VAT breakdown, revised dates, and A4 handover dossiers.
+  6. `06 · Firebase App Hosting` (Firebase App Hosting, Cloud Run, europe-west4, Stripe UK): Scale-to-zero SSR compute in europe-west4, Stripe UK subscriptions, and 0% payment cut on client job invoices.
 - **Canonical Spec**: [Benchfolio LLMs Overview](https://benchfolio.studio/llms.txt) (pricing, craft verticals, and product details are maintained directly on `benchfolio.studio` to avoid duplication).
 
 ---
@@ -126,3 +135,15 @@ Ethereal Technologies is a principal-led software consultancy and product studio
   Property key-safe and lockbox PINs are end-to-end encrypted, revealed strictly within the active booking window, and protected with client screenshot shielding and GPS check-in workflows.
 - **What technology architecture powers Agora in production?**
   Agora runs on a cross-platform Flutter client (Android & web), Firebase Authentication with role-isolated JWT claims, a Fastify-backed NestJS Apollo GraphQL API, a Neo4j graph matching database, Stripe Connect multi-party payment pre-authorisation and UK bank payouts, and repeatable Google Cloud infrastructure managed with Terraform.
+
+### Benchfolio Product & Architecture FAQs
+- **What is Benchfolio and who built it?**
+  Benchfolio is a self-serve serverless SaaS platform built for independent UK bespoke workshops across joinery, furniture making, jewellery, luthiers, and heritage restoration. It provides public Workshop Showrooms, Materials Libraries, zero-login Client Folios, and SHA-256 variation approvals, and is engineered and operated in-house by Ethereal Technologies Ltd (Company No. 11274880).
+- **How do zero-login Client Folios and PIN locks protect client privacy?**
+  Clients open their private build dossier straight from an AES-256-GCM encrypted magic link with no account creation or password needed. No Firebase client SDK is shipped to the browser, optional 4-digit PIN locks use scrypt hashing with signed HttpOnly cookies, and link-preview crawlers never receive PIN-protected build titles.
+- **How do SHA-256 scope approvals and the 0% payment cut work?**
+  When a client accepts a UK VAT-aware quote or approves a mid-build variation, Benchfolio records a deterministic SHA-256 verification hash locking the before and after GBP totals and completion date alongside dual email receipts. Makers bring their own Faster Payments, BACS, or Stripe UK links, so Benchfolio takes 0% commission on client jobs.
+- **Where is Benchfolio data stored and how is UK GDPR handled?**
+  Cloud Firestore and Firebase Storage reside in europe-west2 (London, UK), while Firebase App Hosting SSR compute runs in europe-west4 (Netherlands, the closest EU region supported by Firebase App Hosting). Private client and brief links run zero third-party tracking, and workshops can trigger self-serve UK GDPR JSON export or account erasure at any time.
+- **What technology architecture powers Benchfolio in production?**
+  Benchfolio runs on Next.js App Router SSR with TypeScript, a strict server-only Firebase Admin SDK boundary, lockdown Firestore security rules, Firebase App Hosting on Cloud Run, Stripe UK subscription billing, and automated Playwright end-to-end and accessibility test suites.
